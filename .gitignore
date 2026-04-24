@@ -1,0 +1,18 @@
+# Virtual environments
+.venv_new/
+
+# Environment variables
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.vscode/
+.idea/
+
+# Project-specific
+.claude

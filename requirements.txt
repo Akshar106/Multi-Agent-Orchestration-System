@@ -1,0 +1,8 @@
+streamlit
+semantic-router
+sentence-transformers
+numpy
+python-dotenv
+requests
+torch
+rapidfuzz

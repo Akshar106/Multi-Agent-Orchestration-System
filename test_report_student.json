@@ -1,0 +1,112 @@
+{
+  "user_role": "student",
+  "total_cases": 72,
+  "cases_passed": 71,
+  "case_accuracy_pct": 98.61,
+  "total_intents_tested": 109,
+  "intents_passed": 108,
+  "intent_accuracy_pct": 99.08,
+  "hallucinations": 0,
+  "hallucination_pct": 0.0,
+  "tier_breakdown": {
+    "semantic_router": 97,
+    "embedding": 1,
+    "llm": 3,
+    "embedding_fallback": 0,
+    "rejected": 5,
+    "llm_abstained": 3
+  },
+  "accuracy_by_category": {
+    "clean": {
+      "cases": 28,
+      "passed": 28,
+      "acc_pct": 100.0
+    },
+    "multi": {
+      "cases": 21,
+      "passed": 20,
+      "acc_pct": 95.2
+    },
+    "oos": {
+      "cases": 8,
+      "passed": 8,
+      "acc_pct": 100.0
+    },
+    "noisy": {
+      "cases": 8,
+      "passed": 8,
+      "acc_pct": 100.0
+    },
+    "adversarial": {
+      "cases": 4,
+      "passed": 4,
+      "acc_pct": 100.0
+    },
+    "role": {
+      "cases": 3,
+      "passed": 3,
+      "acc_pct": 100.0
+    }
+  },
+  "accuracy_by_intent_count": {
+    "1": {
+      "cases": 51,
+      "passed": 51,
+      "acc_pct": 100.0
+    },
+    "2": {
+      "cases": 10,
+      "passed": 10,
+      "acc_pct": 100.0
+    },
+    "3": {
+      "cases": 6,
+      "passed": 5,
+      "acc_pct": 83.3
+    },
+    "4": {
+      "cases": 5,
+      "passed": 5,
+      "acc_pct": 100.0
+    }
+  },
+  "failures": [
+    {
+      "case_idx": 40,
+      "label": "Register + aid + transcript",
+      "query": "I need to add a class for spring, check my aid package, and pull up my academic record",
+      "results": [
+        {
+          "intent": "add a class for spring",
+          "expected": "student_center",
+          "got": "student_center",
+          "confidence": 0.4771,
+          "needs_clarification": false,
+          "routed_by": "semantic_router",
+          "status": "PASS",
+          "expects_clarification": false
+        },
+        {
+          "intent": "view aid package",
+          "expected": "financial_aid_assistance",
+          "got": "student_center",
+          "confidence": 0.5263,
+          "needs_clarification": false,
+          "routed_by": "semantic_router",
+          "status": "FAIL",
+          "expects_clarification": false
+        },
+        {
+          "intent": "view academic record",
+          "expected": "view_unofficial_transcript",
+          "got": "view_unofficial_transcript",
+          "confidence": 0.6739,
+          "needs_clarification": false,
+          "routed_by": "semantic_router",
+          "status": "PASS",
+          "expects_clarification": false
+        }
+      ]
+    }
+  ]
+}

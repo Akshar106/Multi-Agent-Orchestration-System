@@ -1,0 +1,725 @@
+[
+  {
+    "id": "canvas",
+    "name": "Canvas",
+    "category": "Academic",
+    "primary_users": ["students", "faculty"],
+    "url": "https://iu.instructure.com/",
+    "keywords": [
+      "assignments",
+      "grades",
+      "course materials",
+      "quizzes",
+      "modules",
+      "syllabus",
+      "LMS",
+      "class announcements",
+      "submit homework",
+      "submit assignment",
+      "discussion board"
+    ],
+    "negative_scope": [
+      "registration",
+      "tuition payment",
+      "transcript request",
+      "email access"
+    ],
+    "description": "Canvas is Indiana University's official Learning Management System (LMS). Students use Canvas to access course materials, submit assignments, take quizzes, participate in discussions, and check grades. Faculty use Canvas to create course content, manage assignments, grade submissions, and communicate with students through announcements and messaging. Canvas supports academic instruction and coursework management but does not handle course registration, tuition payments, or official transcript processing."
+  },
+
+  {
+    "id": "exchange_online",
+    "name": "Exchange Online (Outlook Web App)",
+    "category": "IT & Communication",
+    "primary_users": ["students", "faculty", "staff"],
+    "url": "https://outlook.office365.com/mail/?realm=iu.edu",
+    "keywords": [
+      "email",
+      "outlook",
+      "inbox",
+      "calendar",
+      "meeting invite",
+      "mailbox",
+      "webmail",
+      "owa"
+    ],
+    "negative_scope": [
+      "course registration",
+      "payroll",
+      "grades",
+      "bursar payment",
+      "academic advising",
+      "advisor appointment",
+      "two-step login",
+      "two-factor"
+    ],
+    "description": "Exchange Online provides secure access to Indiana University email accounts through the Outlook Web App (OWA). Users can send, receive, organize, and manage emails, calendars, contacts, and meeting invitations from any web browser. This service supports university communication and scheduling but does not manage academic records, payroll, or financial transactions."
+  },
+
+  {
+    "id": "kuali_time",
+    "name": "Kuali Time",
+    "category": "HR & Payroll",
+    "primary_users": ["staff", "student employees", "supervisors"],
+    "url": "https://apps.iu.edu/kpme-prd/Clock.do",
+    "keywords": [
+      "timesheet",
+      "timecard",
+      "log hours",
+      "clock in",
+      "work hours",
+      "approve time"
+    ],
+    "negative_scope": [
+      "benefits enrollment",
+      "travel reimbursement",
+      "course registration"
+    ],
+    "description": "Kuali Time is IU's timekeeping system used by employees to log and edit work hours, submit timecards, and review past time entries. Supervisors use Kuali Time to approve or modify employee time sheets before payroll processing. It handles work hour tracking but does not manage payroll tax documents, benefits enrollment, or travel reimbursements."
+  },
+
+  {
+    "id": "student_center",
+    "name": "Student Center (SIS Self-Service)",
+    "category": "Academic Records",
+    "primary_users": ["students"],
+    "url": "https://iuself.iu.edu/psp/SSERV/SISSELFSERVICE/CS/s/WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main?ticket=ST-AADXGZLDOJSXIMP7YOGDZK6PADZLP2G7ILAFOG72VSDMH3ZMSAP5UFW7RPGRQ5SCIISB76Q7RINPICLYRG6ZSDWPWTZQDTGZYFVPNPS5M2SFCJCTDW3G22LEIGY7O44T6NPBFPJNI4VJWROIIV6ZPUY7MUR2LLX6MZ2JIIPE4ZKNZ5R4PFCNXOZDRHXRZ3UCFZG4BLSQNIF7DOIUOTRSDNFUIGZLL3GR5OXOKWZYZBXVFU4IQORGF4HXLTULIU7BBJJBIXS24HLOPHFHGPHTUW5WIAGL5A76SI5FEPEJJM4EP4WY3FIJARSXWFBA4MADTFIGAP4J77RHDDJAWGPM3DURYD7H7LUIIQXUH3RRBEE675BWWSXOZU4K7UJGOCFEPP72Y3QCA3ZVJTECSSPJMY63CU6VQGCR2NARYGTFBVC5ZVH4SCT3IWQSTQNTLH5U3NAFN7TK6TVAD57ZFIBEL4FBQIY4Y6RJRHVZSDQTUE------",
+    "keywords": [
+      "class registration",
+      "enroll classes",
+      "drop class",
+      "swap class",
+      "GPA",
+      "registration hold",
+      "class schedule",
+      "enrollment"
+    ],
+    "negative_scope": [
+      "course assignments",
+      "tuition payment processing",
+      "email access"
+    ],
+    "description": "Student Center provides students with self-service access to academic records including grades, unofficial transcripts, class schedules, enrollment dates, financial aid information, and registration holds. Students use this system to search for classes, add or drop courses, swap classes, and manage their enrollment during registration periods. It does not provide course materials or process tuition payments."
+  },
+
+  {
+    "id": "buy_iu",
+    "name": "BUY.IU",
+    "category": "Procurement",
+    "primary_users": ["staff", "faculty"],
+    "url": "https://solutions.sciquest.com/apps/Router/ShoppingDashboardUserDetails?tmstmp=1772440048867",
+    "keywords": [
+      "procurement",
+      "purchase order",
+      "requisition",
+      "vendor",
+      "supplier",
+      "contract management"
+    ],
+    "negative_scope": [
+      "travel reimbursement",
+      "payroll",
+      "student billing"
+    ],
+    "description": "BUY.IU is Indiana University's procurement and supplier management system. Authorized users create purchase requisitions, manage contracts, submit purchase orders, and interact with approved vendors. The system supports university purchasing workflows but does not handle payroll, travel reimbursements, or student tuition billing."
+  },
+
+  {
+    "id": "ser_student_engagement",
+    "name": "Student Engagement Roster (SER - Student)",
+    "category": "Academic Support",
+    "primary_users": ["students"],
+    "url": "https://sisjee.iu.edu/essweb-prd/web/ser/roster/student",
+    "keywords": [
+      "faculty feedback",
+      "attendance",
+      "academic alerts",
+      "class engagement",
+      "performance observation"
+    ],
+    "negative_scope": [
+      "official transcript",
+      "registration",
+      "billing"
+    ],
+    "description": "The Student Engagement Roster allows students to view faculty feedback, attendance observations, and academic recommendations for their currently enrolled classes. It provides early academic engagement insights but does not represent official enrollment records or transcript information."
+  },
+
+  {
+    "id": "employee_center",
+    "name": "Employee Self-Service Center",
+    "category": "HR & Payroll",
+    "primary_users": ["staff", "faculty"],
+    "url": "https://hrms.iu.edu/psc/PH1PRD/EMPLOYEE/HRMS/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL?lp=HRMS.EMPLOYEE.HC_HR_SELF_SERVICE_GBL&ticket=ST-AADXGZLDOJSXIMINZDJO3FAFLXM7MEZ7MZHHXG66DBFCI5PPDOUZSMFTMDFZUXZ5KR2XAHXXML2A3AFRS5ZZDHYP2Y2J62PZCEF7NKXLQXW5ONYUHEYSKN26IM7GVMLIUT3NPYUED6N2F3BPUOFZH442BP7S2X3Y4OFY6SQMHRJUTR42QE6JAF3ML7I7JAECUZFW6GW6CIRCAJLQ42RGPZUKA7JYLZFG74OVE3XKWGOBKK73V3UJMOTLT2HGXPVGJA3KMLBP2VVMRSRJ4INMCQD5G7NY2PDGTBOAFW5CLLHIDQVAJUCUQHN3HRKSZKHLOG7H6XUWH63HWCXAH2E34JAA7VZHJZ3AIZGGP3N7GMLL7X2IX2PY4IYZURPW3Y6TIKLDAN2GF4FI7FSRZ5FIW6IAQ777HTZWJ25W3FABHJHY4E7KYRC4JSOHSEAIOR2TERCV2B6F6JWDVZJBB43F4PXEKMRARTNMWJF3HT6XECF2JQAGGSC7QEWSV6FHMYA-",
+    "keywords": [
+      "paycheck",
+      "benefits",
+      "w2",
+      "tax form",
+      "total rewards",
+      "employee information"
+    ],
+    "negative_scope": [
+      "time entry",
+      "travel expense",
+      "course enrollment"
+    ],
+    "description": "Employee Self-Service Center allows employees to access payroll details, tax documents, benefits enrollment, paycheck information, and total rewards statements. Employees can update personal information and manage HR-related records. It does not handle time entry or expense reimbursements."
+  },
+
+  {
+    "id": "bursar_bill",
+    "name": "View/Pay Bursar Bill",
+    "category": "Financial Services",
+    "primary_users": ["students", "authorized third parties"],
+    "url": "https://sisjee.iu.edu/essweb-prd/web/sissf/bill/s/summary",
+    "keywords": [
+      "tuition payment",
+      "bursar",
+      "student bill",
+      "fees",
+      "account balance",
+      "make payment"
+    ],
+    "negative_scope": [
+      "financial aid awards",
+      "course registration"
+    ],
+    "description": "The Bursar Bill system allows students to view tuition balances, review fee statements, and make online payments. Authorized third-party users such as parents or sponsors can access billing information with proper permissions. This system manages student account payments but does not process financial aid or course registration."
+  },
+
+  {
+    "id": "sis_administrative",
+    "name": "Student Information System (Administrative)",
+    "category": "Administrative",
+    "primary_users": ["administrators", "registrar staff"],
+    "url": "https://sis-admin.iu.edu",
+    "keywords": [
+      "admissions processing",
+      "degree audit",
+      "student records management",
+      "administrative enrollment"
+    ],
+    "negative_scope": [
+      "student self-service",
+      "course registration",
+      "bursar payment",
+      "tuition payment"
+    ],
+    "description": "The administrative Student Information System is used by university staff to manage admissions, academic records, financial aid processing, advising data, registration workflows, and degree processing. This system is not intended for student self-service access."
+  },
+
+  {
+    "id": "student_appointment_scheduler",
+    "name": "Student Appointment Scheduler",
+    "category": "Academic Support",
+    "primary_users": ["students"],
+    "url": "https://sisjee.iu.edu/essweb-prd/web/sas/student/init/",
+    "keywords": [
+      "advisor appointment",
+      "schedule advising",
+      "academic advisor",
+      "peer coach",
+      "success coach",
+      "meet with advisor",
+      "advisor meeting"
+    ],
+    "negative_scope": [
+      "course registration",
+      "tuition payment",
+      "transcript request",
+      "email"
+    ],
+    "description": "The Student Appointment Scheduler allows students to locate academic advisors, peer coaches, or success coaches and book advising appointments. It manages appointment availability and scheduling for academic support services."
+  },
+
+  {
+    "id": "emburse_enterprise",
+    "name": "Emburse Enterprise",
+    "category": "Travel & Expense",
+    "primary_users": ["staff", "faculty"],
+    "url": "https://app.chromeriver.com/index",
+    "keywords": [
+      "travel reimbursement",
+      "expense report",
+      "p-card reconciliation",
+      "meeting expense"
+    ],
+    "negative_scope": [
+      "course registration",
+      "tuition payment",
+      "payroll",
+      "timesheet"
+    ],
+    "description": "Emburse Enterprise is IU’s expense management system used to submit travel reimbursement requests, reconcile p-card transactions, and process meeting-related expenses. It handles employee expense reporting but does not manage procurement purchasing or payroll."
+  },
+
+  {
+    "id": "igps_plan",
+    "name": "iGPS Plan (Student)",
+    "category": "Academic Planning",
+    "primary_users": ["students"],
+    "url": "https://sisjee.iu.edu/sisigps-prd/web/igps/plan/full/",
+    "keywords": [
+      "degree planning",
+      "academic roadmap",
+      "semester plan",
+      "course planning",
+      "shopping cart",
+      "degree audit",
+      "degree requirements"
+    ],
+    "negative_scope": [
+      "course registration",
+      "tuition payment",
+      "email",
+      "grade submission"
+    ],
+    "description": "iGPS Plan allows students to build multi-semester academic plans, explore degree maps, search for classes, and prepare course shopping carts. It supports long-term academic planning and degree progress tracking."
+  },
+
+  {
+    "id": "iu_print_mobile",
+    "name": "IU Print (Mobile)",
+    "category": "IT Services",
+    "primary_users": ["students", "staff", "faculty"],
+    "url": "https://mobile.print.iu.edu/myprintcenter/",
+    "keywords": [
+      "printing",
+      "mobile print",
+      "upload document",
+      "release print job",
+      "campus printer"
+    ],
+    "negative_scope": [
+      "course registration",
+      "email",
+      "tuition payment",
+      "advising"
+    ],
+    "description": "IU Print (Mobile) allows users to upload documents from mobile devices or laptops and release print jobs at designated campus printing stations. It supports secure campus-wide printing services."
+  }
+  ,
+  {
+    "id": "iu_scholarships",
+    "name": "IU Scholarships",
+    "category": "Financial Services",
+    "primary_users": ["students"],
+    "url": "https://iu.academicworks.com/users/sign_in#applicants_and_administrators",
+    "keywords": [
+      "scholarship",
+      "financial awards",
+      "academicworks",
+      "funding"
+    ],
+    "negative_scope": [
+      "tuition payment",
+      "class registration",
+      "transcript request"
+    ],
+    "description": "IU Scholarships is the online scholarship application system for all IU campuses, the IU Foundation, and the IU Alumni Association. Students use this portal to apply for scholarships and manage scholarship opportunities. It does not include all available scholarships, so students may need to contact their campus Financial Aid or Scholarship Office for additional opportunities."
+  },
+  {
+    "id": "advising_records",
+    "name": "Advising Records (AdRx)",
+    "category": "Academic Support",
+    "primary_users": ["faculty", "staff"],
+    "url": "https://adrx.iu.edu/",
+    "keywords": [
+      "advising records",
+      "student success data",
+      "retention tracking",
+      "advising data hub",
+      "AdRx",
+      "faculty advising system"
+    ],
+    "negative_scope": [
+      "student self service",
+      "class registration",
+      "tuition payment"
+    ],
+    "description": "Advising Records (AdRx) is a data hub and action center used by faculty and staff to support student success, retention, and completion goals. It provides advising-related data and tools for academic support staff. Users must authenticate with IU credentials and Duo two-factor authentication."
+  },
+  {
+    "id": "buy_sell_trade",
+    "name": "Buy/Sell/Trade (IU Classifieds)",
+    "category": "Campus Services",
+    "primary_users": ["students", "staff", "faculty"],
+    "url": "https://classifieds.iu.edu/classifieds/postings?continue=",
+    "keywords": [
+      "buy items",
+      "sell items",
+      "classifieds",
+      "find roommate",
+      "find tutor",
+      "IU marketplace",
+      "campus listings"
+    ],
+    "negative_scope": [
+      "official procurement",
+      "university purchasing system",
+      "IT support",
+      "tech support",
+      "laptop repair"
+    ],
+    "description": "Buy/Sell/Trade (IU Classifieds) is the university classifieds platform where students, staff, and faculty can post or browse listings. Users can buy or sell items, find roommates, look for tutors, and browse campus marketplace postings."
+  },
+  {
+    "id": "view_unofficial_transcript",
+    "name": "View Unofficial Transcript",
+    "category": "Academic Records",
+    "primary_users": ["students"],
+    "url": "https://iuself.iu.edu/psc/SSERV/SISSELFSERVICE/CS/c/H_MENU.SSS_TSRQST_UNOFF.GBL?Page=SSS_STUDENT_CENTER&Action=SSS_TSRQST_UNOFF",
+    "keywords": [
+      "unofficial transcript",
+      "view transcript",
+      "academic record",
+      "print transcript",
+      "review grades history",
+      "GPA history",
+      "GPA record"
+    ],
+    "negative_scope": [
+      "official transcript ordering",
+      "class registration"
+    ],
+    "description": "View Unofficial Transcript allows current or recently enrolled students to log in and view their unofficial academic transcript online. Students use this tool to review their academic record before requesting an official transcript. It does not process official transcript orders."
+  },
+  {
+    "id": "hrms_portal",
+    "name": "HRMS Portal",
+    "category": "HR & Payroll",
+    "primary_users": ["staff", "hr administrators"],
+    "url": "https://apps.iu.edu/hredoc-prd/Index.do",
+    "keywords": [
+      "HRMS eDocs",
+      "personnel documents",
+      "employee records update",
+      "HR documents",
+      "PeopleSoft HRMS"
+    ],
+    "negative_scope": [
+      "time entry",
+      "travel reimbursement"
+    ],
+    "description": "HRMS Portal is used for processing employee personnel-related electronic documents (eDocs) and updating employee information in the PeopleSoft HRMS system. It supports HR administrative processes and personnel record updates."
+  },
+  {
+    "id": "w2_tax_form",
+    "name": "W-2 Tax Form",
+    "category": "HR & Payroll",
+    "primary_users": ["staff", "faculty", "student employees"],
+    "url": "https://hrms.iu.edu/psc/PH1PRD/EMPLOYEE/HRMS/c/PY_EMPL_FL.PY_W2_YE_FORM_FL.GBL",
+    "keywords": [
+      "W2",
+      "tax form",
+      "IRS form",
+      "view W2",
+      "year end tax document"
+    ],
+    "negative_scope": [
+      "benefits enrollment",
+      "time entry"
+    ],
+    "description": "The W-2 Tax Form task allows IU employees to view and download their current or past W-2 IRS tax forms. Use this application for accessing year-end tax documentation related to IU employment."
+  },
+  {
+    "id": "iu_dining_meal_plans",
+    "name": "IU Dining Meal Plans (IUB)",
+    "category": "Campus Services",
+    "primary_users": ["students"],
+    "url": "https://rps-cde.eas.iu.edu/online",
+    "keywords": [
+      "meal plan",
+      "dining dollars",
+      "purchase meal plan",
+      "change meal plan",
+      "meal balance",
+      "dining transactions",
+      "cafeteria",
+      "dining hall"
+    ],
+    "negative_scope": [
+      "tuition payment",
+      "scholarships"
+    ],
+    "description": "IU Dining Meal Plans allows students to purchase a meal plan, change to another meal plan, add Dining Dollars, and view meal plan balances and transaction history. Use this application for managing campus dining plans at IU Bloomington."
+  },
+{
+  "id": "25livepro",
+  "name": "25LivePro",
+  "category": "Campus Services",
+  "primary_users": ["staff", "faculty", "registrars"],
+  "url": "https://25live.collegenet.com/pro/iu#!/home/search/event/list",
+  "keywords": [
+    "room scheduling",
+    "reserve room",
+    "event scheduling",
+    "meeting room",
+    "classroom booking",
+    "resource scheduling"
+  ],
+  "negative_scope": [
+    "class registration",
+    "housing",
+    "academic records"
+  ],
+  "description": "25LivePro is IU’s enterprise system for scheduling rooms, events, and campus resources. Registrars use it for academic room scheduling, while departments use it to reserve spaces for meetings and events."
+},
+{
+  "id": "housing",
+  "name": "Housing Service Center",
+  "category": "Campus Services",
+  "primary_users": ["students"],
+  "url": "https://indiana.starrezhousing.com/StarRezPortalXIndianapolis/Login?returnUrl=%2FStarRezPortalXIndianapolis%2F3D88DC24%2F31%2F66%2FHome-Home%3FUrlToken%3D9FBA7B98&isContact=False",
+  "keywords": [
+    "apply housing",
+    "student housing",
+    "dorm application",
+    "housing portal",
+    "residence hall"
+  ],
+  "negative_scope": [
+    "meal plans",
+    "class registration"
+  ],
+  "description": "The Housing Service Center allows students to apply for housing, manage housing applications, and access residence hall information for IU campuses."
+},
+{
+  "id": "faculty_center",
+  "name": "Faculty Center",
+  "category": "Academic",
+  "primary_users": ["faculty"],
+  "url": "https://iuself.iu.edu/psp/PSFAC/SISSELFSERVICE/CS/c/SA_LEARNING_MANAGEMENT.SS_FACULTY.GBL",
+  "keywords": [
+    "submit grades",
+    "class roster",
+    "teaching schedule",
+    "student enrollment",
+    "waitlist",
+    "faculty tools"
+  ],
+  "negative_scope": [
+    "student registration",
+    "tuition payment"
+  ],
+  "description": "Faculty Center allows instructors to submit grades, view and print class rosters, check teaching schedules, monitor enrollment and waitlists, and manage academic course information."
+},
+{
+  "id": "duo_push",
+  "name": "Duo Push (Two-Step Login)",
+  "category": "IT Services",
+  "primary_users": ["students", "faculty", "staff"],
+  "url": "https://idp.login.iu.edu/idp/profile/SAML2/Redirect/SSO?execution=e2s1",
+  "keywords": [
+    "two factor authentication",
+    "duo login",
+    "security login",
+    "verify login",
+    "manage devices"
+  ],
+  "negative_scope": [
+    "email",
+    "account recovery"
+  ],
+  "description": "Duo Push provides two-step authentication for IU services. Users can verify login attempts, manage authentication devices, and enhance account security."
+},
+{
+  "id": "campus_map",
+  "name": "Campus Map and Directions",
+  "category": "Campus Services",
+  "primary_users": ["students", "staff", "visitors"],
+  "url": "https://map.iu.edu/iub/index.html",
+  "keywords": [
+    "campus map",
+    "directions",
+    "find building",
+    "navigate campus",
+    "location IU",
+    "rec center",
+    "recreational sports"
+  ],
+  "negative_scope": [
+    "course registration",
+    "email",
+    "billing",
+    "grades",
+    "IT support"
+  ],
+  "description": "Campus Map and Directions allows users to view maps and get directions to buildings and locations on the IU Bloomington campus."
+},
+{
+  "id": "financial_aid_assistance",
+  "name": "Financial Aid Assistance",
+  "category": "Financial Services",
+  "primary_users": ["students"],
+  "url": "https://studentcentral.indiana.edu/pay-for-college/apply-financial-aid/index.html",
+  "keywords": [
+    "financial aid",
+    "FAFSA",
+    "apply aid",
+    "student funding",
+    "grants",
+    "loans",
+    "aid package",
+    "financial aid package"
+  ],
+  "negative_scope": [
+    "tuition payment",
+    "scholarship application"
+  ],
+  "description": "Financial Aid Assistance provides guidance on applying for financial aid, completing FAFSA, and understanding available funding options for IU students."
+},
+{
+  "id": "uits_support",
+  "name": "UITS Support Center",
+  "category": "IT Services",
+  "primary_users": ["students", "faculty", "staff"],
+  "url": "https://uits.iu.edu/get-help/index.html",
+  "keywords": [
+    "tech support",
+    "IT help",
+    "computer issues",
+    "software help",
+    "email help",
+    "IT support"
+  ],
+  "negative_scope": [
+    "course registration",
+    "tuition payment",
+    "advising",
+    "grade submission"
+  ],
+  "description": "UITS Support Center provides technical support for IU technology services via phone, email, chat, and in-person assistance."
+},
+{
+  "id": "events_calendar",
+  "name": "Events Calendar",
+  "category": "Campus Services",
+  "primary_users": ["students", "staff", "faculty"],
+  "url": "https://events.iu.edu/indianapolis/",
+  "keywords": [
+    "events",
+    "campus events",
+    "career fair",
+    "activities",
+    "calendar",
+    "events IU"
+  ],
+  "negative_scope": [
+    "course registration",
+    "tuition payment",
+    "grades",
+    "billing"
+  ],
+  "description": "The IU Events Calendar lists upcoming campus events such as career fairs, workshops, and cultural activities."
+},
+{
+  "id": "credit_transfer",
+  "name": "Credit Transfer Service",
+  "category": "Academic Records",
+  "primary_users": ["students"],
+  "url": "https://cts.admissions.indiana.edu/index.cfm",
+  "keywords": [
+    "transfer credits",
+    "credit evaluation",
+    "transfer courses",
+    "college transfer",
+    "course equivalency"
+  ],
+  "negative_scope": [
+    "tuition payment",
+    "grades",
+    "email",
+    "housing"
+  ],
+  "description": "Credit Transfer Service allows students to check how coursework from other institutions transfers to IU Bloomington."
+},
+{
+  "id": "bus_schedule",
+  "name": "Bus Schedule and Routes",
+  "category": "Campus Services",
+  "primary_users": ["students", "staff", "faculty"],
+  "url": "https://bloomingtontransit.com/maps-and-schedules/",
+  "keywords": [
+    "bus schedule",
+    "transit",
+    "routes",
+    "bus timing",
+    "campus transport"
+  ],
+  "negative_scope": [
+    "course registration",
+    "housing",
+    "billing",
+    "grades",
+    "weather",
+    "forecast",
+    "temperature"
+  ],
+  "description": "Bus Schedule and Routes provides Bloomington Transit schedules and routes. IU students, faculty, and staff can ride buses for free."
+},
+{
+  "id": "confluence",
+  "name": "Confluence",
+  "category": "IT & Collaboration",
+  "primary_users": ["staff", "faculty"],
+  "url": "https://uisapp2.iu.edu/confluence-prd/index.action#all-updates",
+  "keywords": [
+    "documentation",
+    "wiki",
+    "team collaboration",
+    "knowledge base",
+    "project documentation"
+  ],
+  "negative_scope": [
+    "student records",
+    "payroll",
+    "course registration",
+    "tuition payment"
+  ],
+  "description": "Confluence is IU’s collaboration platform used for documentation, knowledge sharing, and team collaboration including project pages, manuals, and internal content."
+},
+{
+  "id": "research_desktop",
+  "name": "Research Desktop",
+  "category": "Research Tools",
+  "primary_users": ["researchers", "students"],
+  "url": "https://servicenow.iu.edu/kb",
+  "keywords": [
+    "remote desktop",
+    "supercomputer",
+    "carbonate",
+    "research computing",
+    "HPC"
+  ],
+  "negative_scope": [
+    "course registration",
+    "email",
+    "billing",
+    "advising"
+  ],
+  "description": "Research Desktop allows users to access IU’s supercomputing environment with a graphical interface, enabling remote computing and data transfer."
+},
+{
+  "id": "rt_projects",
+  "name": "RT Projects",
+  "category": "Research Tools",
+  "primary_users": ["researchers"],
+  "url": "https://projects.rt.iu.edu/",
+  "keywords": [
+    "research resources",
+    "HPC access",
+    "research computing",
+    "projects",
+    "storage systems"
+  ],
+  "negative_scope": [
+    "course registration",
+    "student billing",
+    "email",
+    "tuition payment"
+  ],
+  "description": "RT Projects provides access to high-performance computing systems, storage, and research technology resources supported by IU Research Technologies."
+}
+]

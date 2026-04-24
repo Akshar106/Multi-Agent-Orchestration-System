@@ -1,0 +1,11 @@
+session_id,timestamp,feedback_type,query,intent,routed_agent_id,was_correct,rating,comment
+A4A8668B,2026-04-08T12:49:15.726964,intent,i want to check my grades and also want to know more about scholarships,i want to check my grades and also want to know more about scholarships,iu_scholarships,1,,
+A4A8668B,2026-04-08T12:49:34.949287,session,i want to check my grades and also want to know more about scholarships,,,,4,The routing was correct.
+A4A8668B,2026-04-08T12:52:09.026851,intent,I want to look for my timesheet and want to email my manager to do some changes in timesheet,I want to look for my timesheet and want to email my manager to do some changes in timesheet,kuali_time,0,,
+A4A8668B,2026-04-08T12:52:21.542835,session,I want to look for my timesheet and want to email my manager to do some changes in timesheet,,,,1,Routing was not correct
+A4A8668B,2026-04-08T13:32:32.270751,intent,I want to look for the bus routes,I want to look for the bus routes,bus_schedule,0,,
+A4A8668B,2026-04-08T13:32:36.236846,session,I want to look for the bus routes,,,,2,
+A4A8668B,2026-04-08T13:34:39.604228,intent,want to check my grades,want to check my grades,view_unofficial_transcript,1,,
+A4A8668B,2026-04-08T13:34:42.387810,session,want to check my grades,,,,1,
+A37B3BD3,2026-04-16T19:09:36.840064,intent,I want to check my grades and also want to know more about scholarships,view my grades,canvas,1,,
+A37B3BD3,2026-04-16T19:09:39.633108,intent,I want to check my grades and also want to know more about scholarships,learn about scholarships,iu_scholarships,1,,
