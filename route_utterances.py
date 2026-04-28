@@ -898,31 +898,7 @@ ROUTE_UTTERANCES = {
     ],
 
     # -------------------------------------------------------------------------
-    # 28. EVENTS CALENDAR
-    # -------------------------------------------------------------------------
-    "events_calendar": [
-        "What events are happening on campus?",
-        "Where do I find campus events?",
-        "I want to see upcoming IU events",
-        "Is there a career fair coming up?",
-        "Where do I find workshop listings?",
-        "How do I see what activities are happening this week?",
-        "I want to browse campus events",
-        "Where is the IU events calendar?",
-        "Are there any cultural events on campus?",
-        "I want to find student activities",
-        "Where do I see upcoming lectures and talks?",
-        "How do I find networking events at IU?",
-        "Is there anything happening on campus this weekend?",
-        "Where do I find club events?",
-        "I want to see what's going on at IU",
-        "How do I find volunteer opportunities on campus?",
-        "Where do I check for upcoming concerts at IU?",
-        "Are there any free events on campus?",
-    ],
-
-    # -------------------------------------------------------------------------
-    # 29. CREDIT TRANSFER SERVICE
+    # 28. CREDIT TRANSFER SERVICE
     # -------------------------------------------------------------------------
     "credit_transfer": [
         "I want to check if my transfer credits apply to IU",
@@ -1032,29 +1008,46 @@ ROUTE_UTTERANCES = {
     # 34. EVENTS CALENDAR
     "events_calendar": [
         "What events are happening on campus this week?",
+        "What events are happening on campus?",
         "Are there any career fairs coming up?",
+        "Is there a career fair coming up?",
         "Where can I find a list of IU campus events?",
+        "Where do I find campus events?",
         "I want to see upcoming workshops at IU",
+        "Where do I find workshop listings?",
         "Is there anything going on at IU this weekend?",
+        "Is there anything happening on campus this weekend?",
         "How do I find cultural events on campus?",
         "I'm looking for activities happening at Indiana University",
+        "How do I see what activities are happening this week?",
         "What student events are scheduled this month?",
+        "I want to find student activities",
         "Are there any networking events for students?",
+        "How do I find networking events at IU?",
         "I want to see the IU events calendar",
+        "Where is the IU events calendar?",
         "Where can I find IU sports and recreation events?",
         "What seminars are coming up at IU?",
+        "Where do I see upcoming lectures and talks?",
         "I need the IU campus activities schedule",
         "Are there any concerts or performances at IU soon?",
+        "Where do I check for upcoming concerts at IU?",
         "I want to find out about guest lectures at IU",
         "How do I find out about campus activities?",
         "I'm looking for club events at Indiana University",
+        "Where do I find club events?",
         "What community events does IU host?",
         "I want to attend an IU open house or info session",
         "Where do I find a list of university-sponsored events?",
         "I need to see the academic calendar events",
         "Are there any volunteer opportunities or events at IU?",
+        "How do I find volunteer opportunities on campus?",
         "What orientation events are scheduled?",
         "I want to find out about department-hosted events",
+        "I want to browse campus events",
+        "I want to see upcoming IU events",
+        "I want to see what's going on at IU",
+        "Are there any free events on campus?",
         "Show me what's happening around IU campus",
     ],
 

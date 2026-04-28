@@ -35,6 +35,7 @@ Flow:
 
 import os
 import csv
+import fcntl
 import numpy as np
 from datetime import datetime
 from rapidfuzz import fuzz
@@ -79,6 +80,21 @@ class AgentRouter:
 
     # ── Tier 1 threshold ───────────────────────────────────────────────────
     SEMANTIC_CONFIDENCE  = 0.40
+
+    # ── Tier 1 OOS blocklist ───────────────────────────────────────────────
+    # Topics clearly outside IU's digital services that the semantic router
+    # can still match at >0.40 confidence due to surface-level word overlap.
+    # Any match here forces the query down to Tier 2 where REJECTION_THRESHOLD
+    # can correctly reject it instead of returning a wrong confident answer.
+    TIER1_OOS_SIGNALS = {
+        "parking ticket", "parking fine", "parking appeal", "parking permit",
+        "parking pass", "pay parking", "contest parking",
+        "weather", "forecast", "temperature outside",
+        "restaurant", "food near", "places to eat",
+        "sports score", "game score", "who won",
+        "movie", "cinema", "showtimes",
+        "flight", "hotel", "travel booking",
+    }
 
     def __init__(self, agents):
         self.agents     = {a.id: a for a in agents}
@@ -165,6 +181,12 @@ class AgentRouter:
                 return None
             if fuzz.partial_ratio(neg.lower(), query_lower) >= self.FUZZY_THRESHOLD:
                 return None
+
+        # OOS blocklist guard — topics outside IU's digital services that can still
+        # score >0.40 via surface-level word overlap (e.g. "parking ticket" → credit_transfer).
+        # Fall through to Tier 2 so REJECTION_THRESHOLD can correctly reject them.
+        if any(signal in query_lower for signal in self.TIER1_OOS_SIGNALS):
+            return None
 
         return {
             "agent":               agent,
@@ -329,11 +351,15 @@ class AgentRouter:
                      routed_by: str = "", user_role: str = None):
         file_exists = os.path.exists(MISROUTE_LOG)
         with open(MISROUTE_LOG, "a", newline="") as f:
-            writer = csv.writer(f)
-            if not file_exists:
-                writer.writerow(["timestamp", "query", "intent",
-                                 "routed_agent_id", "routed_by", "user_role"])
-            writer.writerow([
-                datetime.now().isoformat(), query, intent,
-                routed_agent_id, routed_by, user_role,
-            ])
+            fcntl.flock(f, fcntl.LOCK_EX)
+            try:
+                writer = csv.writer(f)
+                if not file_exists:
+                    writer.writerow(["timestamp", "query", "intent",
+                                     "routed_agent_id", "routed_by", "user_role"])
+                writer.writerow([
+                    datetime.now().isoformat(), query, intent,
+                    routed_agent_id, routed_by, user_role,
+                ])
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)

@@ -35,6 +35,12 @@ def initialize_system():
     agents       = load_agents("agent_registry.json")
     router       = AgentRouter(agents)
     orchestrator = IntentOrchestrator(router)
+    # Warm up: run a silent dummy query so the Tier 1 index and embedding
+    # model are fully initialised before the first real user request.
+    try:
+        router.route("check my grades", user_role="student")
+    except Exception:
+        pass
     return orchestrator
 
 orchestrator = initialize_system()

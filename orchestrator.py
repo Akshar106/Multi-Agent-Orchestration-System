@@ -1,6 +1,7 @@
 import re
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from llm_client import call_reallm
 
 logger = logging.getLogger(__name__)
@@ -246,17 +247,19 @@ class IntentOrchestrator:
         return [query]
 
     # ------------------------------------------------------------------
-    # 2. Route a Pre-Split List of Intents
+    # 2. Route a Pre-Split List of Intents (parallel)
     # ------------------------------------------------------------------
     def route_intents(self, intents: list, user_role: str = None) -> list[dict]:
         """
-        Takes an already-split list of atomic intents and routes each one
-        independently through the hybrid router.
+        Routes each intent independently through the hybrid router.
+        Intents are dispatched in parallel (up to 8 workers) so that
+        multi-intent queries don't pay LLM latency serially. Result
+        order always matches the input order.
         """
-        routing_results = []
-        for intent in intents:
+        def _route_one(idx_intent):
+            idx, intent = idx_intent
             result = self.router.route(intent, user_role=user_role)
-            routing_results.append({
+            return idx, {
                 "intent":              intent,
                 "agent":               result["agent"],
                 "confidence":          result["confidence"],
@@ -264,8 +267,16 @@ class IntentOrchestrator:
                 "needs_clarification": result["needs_clarification"],
                 "routed_by":           result.get("routed_by", "unknown"),
                 "candidates":          result.get("candidates", []),
-            })
-        return routing_results
+            }
+
+        results = [None] * len(intents)
+        with ThreadPoolExecutor(max_workers=min(len(intents), 8)) as executor:
+            futures = {executor.submit(_route_one, (i, intent)): i
+                       for i, intent in enumerate(intents)}
+            for future in as_completed(futures):
+                idx, row = future.result()
+                results[idx] = row
+        return results
 
     # ------------------------------------------------------------------
     # 3. Full Pipeline (split + route)
