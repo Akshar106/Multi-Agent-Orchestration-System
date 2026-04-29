@@ -1,8 +1,8 @@
-streamlit==1.56.0
-semantic-router==0.1.12
-sentence-transformers==5.3.0
-numpy==2.4.4
-python-dotenv==1.0.1
-requests==2.33.1
-torch==2.11.0
-rapidfuzz==3.14.5
+streamlit
+semantic-router
+sentence-transformers
+numpy
+python-dotenv
+requests
+torch
+rapidfuzz

@@ -12,21 +12,25 @@ logger = logging.getLogger(__name__)
 
 _QUALITY_SYSTEM_PROMPT = """You are a query quality assessor for Indiana University's One.IU portal.
 
-One.IU is a service router that connects users to IU applications such as:
+One.IU is a service router that connects users to DIGITAL applications such as:
 Canvas (coursework, grades, assignments), Student Center (class registration, enrollment),
 Bursar (tuition payments, bills), Exchange Online (IU email), Duo Push (two-factor login),
-Financial Aid, Housing, Campus Map, iGPS (degree planning), UITS Support (IT help),
-and 25+ other IU university services.
+Financial Aid, Housing portal, Campus Map, iGPS (degree planning), UITS Support (IT help),
+and 25+ other IU digital services.
 
 Classify the user's query as exactly ONE of:
-- "valid"     : clear and specific enough to route to an IU application
-- "vague"     : understandable English but too generic to route without more context
-- "oos"       : clearly unrelated to university or academic services
-- "gibberish" : unreadable, random characters, extreme abbreviations, or meaningless
+- "valid"    : clear and specific enough to route to an IU digital application
+- "vague"    : understandable English but too generic to route without more context
+- "oos"      : clearly unrelated to university or academic services
+- "no_app"   : a valid IU-related question but NO digital application exists for it
+               (e.g. parking tickets, parking appeals, gym hours, campus food hours,
+               in-person office visits, academic dismissal appeals, lost & found,
+               campus construction, dorm maintenance requests)
+- "gibberish": unreadable, random characters, extreme abbreviations, or meaningless
 
 Return ONLY a valid JSON object — no explanation, no markdown fences:
 {
-  "quality": "valid" | "vague" | "oos" | "gibberish",
+  "quality": "valid" | "vague" | "oos" | "no_app" | "gibberish",
   "message": "a concise, helpful message for the user (null if valid)",
   "clarifying_question": "specific question to help user refine their query (only if vague, else null)"
 }
@@ -34,8 +38,12 @@ Return ONLY a valid JSON object — no explanation, no markdown fences:
 Rules:
 - "vague" examples: "check my status", "I need help", "where do I access my account?"
 - "oos" examples: "what's the weather?", "recommend a restaurant", "who won the game?"
+- "no_app" examples: "appeal my parking ticket", "fix the broken heater in my dorm",
+  "what are the gym hours", "lost my ID card", "appeal my academic dismissal"
 - If vague: write a clarifying_question that asks WHAT specifically they mean
 - If oos: message should explain One.IU only handles IU university services
+- If no_app: message should acknowledge the IU context and suggest contacting UITS or
+  the relevant IU office directly
 - Keep messages friendly, under 2 sentences, no jargon"""
 
 
@@ -69,7 +77,7 @@ def _llm_assess_quality(query: str) -> dict | None:
     try:
         data = json.loads(cleaned.strip())
         quality = data.get("quality", "").lower()
-        if quality not in ("valid", "vague", "oos", "gibberish"):
+        if quality not in ("valid", "vague", "oos", "no_app", "gibberish"):
             logger.warning(f"LLM returned unexpected quality value: {quality!r}")
             return None
         return {

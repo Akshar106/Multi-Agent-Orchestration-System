@@ -1051,6 +1051,50 @@ ROUTE_UTTERANCES = {
         "Show me what's happening around IU campus",
     ],
 
+    # -------------------------------------------------------------------------
+    # OUT-OF-SCOPE catch-all
+    # Queries here are valid IU-adjacent topics that still have NO matching
+    # digital application. Tier 1 matching this route triggers an immediate
+    # rejection before any wrong agent is returned.
+    # -------------------------------------------------------------------------
+    "__out_of_scope__": [
+        # Parking
+        "appeal my parking ticket",
+        "contest a parking ticket from IU",
+        "pay a parking fine at IU",
+        "how do I fight a parking ticket",
+        "get a parking permit at IU",
+        "where do I buy a parking pass",
+        "IU parking permit application",
+        "dispute a parking citation",
+        # Facilities / maintenance
+        "report a broken heater in my dorm",
+        "dorm maintenance request",
+        "fix the plumbing in my residence hall",
+        "report a facilities issue on campus",
+        "broken light in my building",
+        # Campus services with no app
+        "what are the gym hours",
+        "IU recreation center hours",
+        "campus pool hours",
+        "what time does the dining hall close",
+        "campus food hours",
+        "when does the library close",
+        "lost and found on campus",
+        "I lost my CrimsonCard",
+        # Academic processes with no app
+        "appeal my academic dismissal",
+        "appeal my suspension from IU",
+        "file a grade appeal",
+        "submit an academic grievance",
+        "request an incomplete grade from my professor",
+        # General campus info with no app
+        "campus construction updates",
+        "road closures near campus",
+        "campus emergency alert",
+        "IU weather cancellation policy",
+    ],
+
 }
 
 

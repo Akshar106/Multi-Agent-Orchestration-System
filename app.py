@@ -116,6 +116,15 @@ if st.button("Route Query") and query_input:
         )
         st.stop()
 
+    if quality["quality"] == "no_app":
+        msg = quality.get("message") or "This is an IU-related request but there is no digital application for it."
+        st.warning(
+            f"**No digital app available** — {msg}  \n\n"
+            "For this type of request, please contact the relevant IU office directly or reach out to the "
+            "[UITS Support Center](https://uits.iu.edu/get-help/index.html) who can point you to the right place."
+        )
+        st.stop()
+
     if quality["quality"] in ("vague", "too_short"):
         clarifying = quality.get("clarifying_question")
         if clarifying:

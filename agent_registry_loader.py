@@ -29,6 +29,7 @@ OPTIONAL_FIELD_DEFAULTS: dict = {
     "keywords":       [],
     "negative_scope": [],
     "primary_users":  [],
+    "role_exclusive": False,
     "api_config":     None,
 }
 
@@ -43,6 +44,7 @@ class ApplicationAgent:
         self.keywords       = config.get("keywords", [])
         self.negative_scope = config.get("negative_scope", [])
         self.primary_users  = config.get("primary_users", [])
+        self.role_exclusive = config.get("role_exclusive", False)
         self.api_config     = config.get("api_config", None)
 
         # Separate weighted embeddings for Tier 2 fallback routing

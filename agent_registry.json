@@ -27,7 +27,7 @@
       "transcript request",
       "email access"
     ],
-    "description": "Canvas is Indiana University's official Learning Management System (LMS). Students use Canvas to access course materials, submit assignments, take quizzes, participate in discussions, and check grades. Faculty use Canvas to create course content, manage assignments, grade submissions, and communicate with students through announcements and messaging. Canvas supports academic instruction and coursework management but does not handle course registration, tuition payments, or official transcript processing."
+    "description": "Canvas is Indiana University's official Learning Management System (LMS) used by STUDENTS to access course materials, submit assignments, take quizzes, participate in discussions, and check grades posted by instructors. Faculty use Canvas to create course content, post announcements, and manage assignments. Canvas is the right tool for coursework and day-to-day class activities. It does NOT handle official grade submission to the registrar (use Faculty Center), course registration or enrollment (use Student Center), tuition payments, or official transcript processing."
   },
   {
     "id": "exchange_online",
@@ -77,7 +77,9 @@
       "log hours",
       "clock in",
       "work hours",
-      "approve time"
+      "approve time",
+      "Kuali",
+      "Kuali Time"
     ],
     "negative_scope": [
       "benefits enrollment",
@@ -109,7 +111,7 @@
       "tuition payment processing",
       "email access"
     ],
-    "description": "Student Center provides students with self-service access to academic records including grades, unofficial transcripts, class schedules, enrollment dates, financial aid information, and registration holds. Students use this system to search for classes, add or drop courses, swap classes, and manage their enrollment during registration periods. It does not provide course materials or process tuition payments."
+    "description": "Student Center provides students with self-service access to enrollment and academic records: adding or dropping classes, viewing class schedules, checking registration holds, viewing GPA, and accessing unofficial transcripts. It is the primary tool for managing current-semester enrollment. For long-term multi-semester degree planning and building future course roadmaps, use iGPS Plan instead. It does not provide course materials, process tuition payments, or handle financial aid."
   },
   {
     "id": "buy_iu",
@@ -126,7 +128,9 @@
       "requisition",
       "vendor",
       "supplier",
-      "contract management"
+      "contract management",
+      "BUY.IU",
+      "buyiu"
     ],
     "negative_scope": [
       "travel reimbursement",
@@ -148,7 +152,9 @@
       "attendance",
       "academic alerts",
       "class engagement",
-      "performance observation"
+      "performance observation",
+      "SER",
+      "student engagement roster"
     ],
     "negative_scope": [
       "official transcript",
@@ -179,7 +185,7 @@
       "travel expense",
       "course enrollment"
     ],
-    "description": "Employee Self-Service Center allows employees to access payroll details, tax documents, benefits enrollment, paycheck information, and total rewards statements. Employees can update personal information and manage HR-related records. It does not handle time entry or expense reimbursements."
+    "description": "Employee Self-Service Center allows IU employees to access paycheck details, manage benefits enrollment, update personal information, and view total rewards statements. Use this for benefits, personal HR records, and paycheck history. For downloading your W-2 or other year-end tax documents specifically, use the W-2 Tax Form application. For submitting timesheets or logging work hours, use Kuali Time."
   },
   {
     "id": "bursar_bill",
@@ -202,7 +208,7 @@
       "financial aid awards",
       "course registration"
     ],
-    "description": "The Bursar Bill system allows students to view tuition balances, review fee statements, and make online payments. Authorized third-party users such as parents or sponsors can access billing information with proper permissions. This system manages student account payments but does not process financial aid or course registration."
+    "description": "The Bursar Bill system allows students to view their tuition balance, review fee statements, and make online payments toward their student account. Use this to pay tuition or check what you owe. For questions about financial aid awards and grants that offset your bill, use Financial Aid Assistance. For scholarships, use IU Scholarships. It does not process course registration."
   },
   {
     "id": "sis_administrative",
@@ -225,7 +231,8 @@
       "bursar payment",
       "tuition payment"
     ],
-    "description": "The administrative Student Information System is used by university staff to manage admissions, academic records, financial aid processing, advising data, registration workflows, and degree processing. This system is not intended for student self-service access."
+    "description": "The administrative Student Information System is used by university staff to manage admissions, academic records, financial aid processing, advising data, registration workflows, and degree processing. This system is not intended for student self-service access.",
+    "role_exclusive": true
   },
   {
     "id": "student_appointment_scheduler",
@@ -265,7 +272,10 @@
       "travel reimbursement",
       "expense report",
       "p-card reconciliation",
-      "meeting expense"
+      "meeting expense",
+      "Emburse",
+      "Chrome River",
+      "chromeriver"
     ],
     "negative_scope": [
       "course registration",
@@ -290,7 +300,11 @@
       "course planning",
       "shopping cart",
       "degree audit",
-      "degree requirements"
+      "degree requirements",
+      "iGPS",
+      "iGPS plan",
+      "degree map",
+      "semester planner"
     ],
     "negative_scope": [
       "course registration",
@@ -298,7 +312,7 @@
       "email",
       "grade submission"
     ],
-    "description": "iGPS Plan allows students to build multi-semester academic plans, explore degree maps, search for classes, and prepare course shopping carts. It supports long-term academic planning and degree progress tracking."
+    "description": "iGPS Plan allows students to build multi-semester academic plans, explore degree maps, visualize degree requirements, search for future classes, and prepare course shopping carts for upcoming semesters. It is the right tool for long-term degree planning and progress tracking. For managing current-semester enrollment \u2014 adding, dropping, or swapping classes right now \u2014 use Student Center instead."
   },
   {
     "id": "iu_print_mobile",
@@ -344,7 +358,7 @@
       "class registration",
       "transcript request"
     ],
-    "description": "IU Scholarships is the online scholarship application system for all IU campuses, the IU Foundation, and the IU Alumni Association. Students use this portal to apply for scholarships and manage scholarship opportunities. It does not include all available scholarships, so students may need to contact their campus Financial Aid or Scholarship Office for additional opportunities."
+    "description": "IU Scholarships is the online scholarship application portal where students apply for and manage scholarship opportunities across all IU campuses. Use this specifically to search for and apply to scholarships. For broader financial aid including grants and loans, use Financial Aid Assistance. To view and pay your tuition bill, use Bursar Bill."
   },
   {
     "id": "advising_records",
@@ -361,14 +375,16 @@
       "retention tracking",
       "advising data hub",
       "AdRx",
-      "faculty advising system"
+      "faculty advising system",
+      "advising records system"
     ],
     "negative_scope": [
       "student self service",
       "class registration",
       "tuition payment"
     ],
-    "description": "Advising Records (AdRx) is a data hub and action center used by faculty and staff to support student success, retention, and completion goals. It provides advising-related data and tools for academic support staff. Users must authenticate with IU credentials and Duo two-factor authentication."
+    "description": "Advising Records (AdRx) is a data hub and action center used by faculty and staff to support student success, retention, and completion goals. It provides advising-related data and tools for academic support staff. Users must authenticate with IU credentials and Duo two-factor authentication.",
+    "role_exclusive": true
   },
   {
     "id": "buy_sell_trade",
@@ -464,7 +480,7 @@
       "benefits enrollment",
       "time entry"
     ],
-    "description": "The W-2 Tax Form task allows IU employees to view and download their current or past W-2 IRS tax forms. Use this application for accessing year-end tax documentation related to IU employment."
+    "description": "The W-2 Tax Form application lets IU employees view and download their current or past W-2 IRS tax forms for year-end tax filing. Use this specifically to access your W-2 document. For broader paycheck history, benefits, or general HR self-service tasks, use the Employee Self-Service Center instead."
   },
   {
     "id": "iu_dining_meal_plans",
@@ -506,7 +522,10 @@
       "event scheduling",
       "meeting room",
       "classroom booking",
-      "resource scheduling"
+      "resource scheduling",
+      "25Live",
+      "25LivePro",
+      "collegenet"
     ],
     "negative_scope": [
       "class registration",
@@ -556,7 +575,8 @@
       "student registration",
       "tuition payment"
     ],
-    "description": "Faculty Center allows instructors to submit grades, view and print class rosters, check teaching schedules, monitor enrollment and waitlists, and manage academic course information."
+    "description": "Faculty Center is the official portal for IU instructors to submit final grades to the registrar, view and print class rosters, check teaching schedules, monitor enrollment counts, and manage waitlists. It is exclusively for FACULTY administrative tasks related to their courses. Students checking their own grades or accessing course content should use Canvas. Students managing their enrollment should use Student Center.",
+    "role_exclusive": true
   },
   {
     "id": "duo_push",
@@ -631,7 +651,7 @@
       "tuition payment",
       "scholarship application"
     ],
-    "description": "Financial Aid Assistance provides guidance on applying for financial aid, completing FAFSA, and understanding available funding options for IU students."
+    "description": "Financial Aid Assistance provides guidance on applying for financial aid, completing the FAFSA, and understanding available funding options including grants and loans for IU students. Use this for questions about the financial aid application process and your aid package. To view or pay your tuition bill and account balance, use the Bursar Bill application. To apply for scholarships specifically, use IU Scholarships."
   },
   {
     "id": "uits_support",

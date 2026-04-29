@@ -110,7 +110,7 @@ class AgentRouter:
         routes = [
             Route(name=agent_id, utterances=utterances)
             for agent_id, utterances in ROUTE_UTTERANCES.items()
-            if agent_id in self.agents
+            if agent_id in self.agents or agent_id == "__out_of_scope__"
         ]
         if not routes:
             raise ValueError("No routes loaded. Check ROUTE_UTTERANCES and agent IDs.")
@@ -120,6 +120,21 @@ class AgentRouter:
             routes=routes,
             auto_sync="local",
         )
+
+    # =====================================================================
+    # HELPERS
+    # =====================================================================
+    def _is_role_blocked(self, agent, user_role: str | None) -> bool:
+        """
+        Returns True if the agent is role_exclusive and the user's role is
+        not in its primary_users list. Hard blocks — no score penalty, just skip.
+        """
+        if not agent.role_exclusive:
+            return False
+        if not user_role:
+            return False
+        allowed = {u.lower() for u in agent.primary_users}
+        return user_role.lower() not in allowed
 
     # =====================================================================
     # MAIN ENTRY POINT
@@ -157,11 +172,30 @@ class AgentRouter:
     def _tier1_semantic(self, query: str, user_role: str = None):
         result = self.semantic_router(query)
 
-        if not result.name or result.name not in self.agents:
+        if not result.name:
+            return None
+
+        # Tier 1 matched the catch-all OOS route → hard reject immediately.
+        if result.name == "__out_of_scope__":
+            return {
+                "agent":               None,
+                "confidence":          result.similarity_score or 0.0,
+                "margin":              0.0,
+                "needs_clarification": True,
+                "routed_by":           "rejected",
+                "rejection_reason":    "out_of_scope",
+                "candidates":          [],
+            }
+
+        if result.name not in self.agents:
             return None
 
         score = result.similarity_score or 0.0
         agent = self.agents[result.name]
+
+        # Hard role block — role_exclusive agents are never shown to wrong roles.
+        if self._is_role_blocked(agent, user_role):
+            return None
 
         # Apply role penalty BEFORE threshold check so the logged confidence
         # is always the post-penalty value and stays consistent.
@@ -207,6 +241,12 @@ class AgentRouter:
         scores = np.dot(self.embedding_matrix, query_embedding).copy()
 
         for i, agent in enumerate(self.agent_list):
+
+            # Hard role block — zero out score so role_exclusive agents
+            # can never win for the wrong role, regardless of embedding match.
+            if self._is_role_blocked(agent, user_role):
+                scores[i] = -1.0
+                continue
 
             # Fuzzy keyword boosting
             for kw in agent.keywords:
@@ -266,10 +306,12 @@ class AgentRouter:
     # =====================================================================
     def _tier3_llm(self, query: str, tier2_result: dict, user_role: str = None):
         top3_indices = tier2_result.get("_top3_indices", [])
-        candidates   = [self.agent_list[int(idx)] for idx in top3_indices]
+        candidates   = [self.agent_list[int(idx)] for idx in top3_indices
+                        if not self._is_role_blocked(self.agent_list[int(idx)], user_role)]
 
         if not candidates:
-            candidates = self.agent_list[:3]
+            candidates = [a for a in self.agent_list[:5]
+                          if not self._is_role_blocked(a, user_role)][:3]
 
         candidate_list = "\n".join([
             f"- ID: {a.id} | Name: {a.name} | Description: {a.description}"
