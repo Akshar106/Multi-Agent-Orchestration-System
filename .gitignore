@@ -1,5 +1,6 @@
 # Virtual environments
 .venv_new/
+.venv310
 
 # Environment variables
 .env

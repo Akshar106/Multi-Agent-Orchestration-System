@@ -576,7 +576,7 @@
       "tuition payment"
     ],
     "description": "Faculty Center is the official portal for IU instructors to submit final grades to the registrar, view and print class rosters, check teaching schedules, monitor enrollment counts, and manage waitlists. It is exclusively for FACULTY administrative tasks related to their courses. Students checking their own grades or accessing course content should use Canvas. Students managing their enrollment should use Student Center.",
-    "role_exclusive": true
+    "role_exclusive": null
   },
   {
     "id": "duo_push",

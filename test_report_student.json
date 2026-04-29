@@ -3,18 +3,18 @@
   "total_cases": 72,
   "cases_passed": 71,
   "case_accuracy_pct": 98.61,
-  "total_intents_tested": 109,
+  "total_intents_tested": 108,
   "intents_passed": 108,
-  "intent_accuracy_pct": 99.08,
+  "intent_accuracy_pct": 100.0,
   "hallucinations": 0,
   "hallucination_pct": 0.0,
   "tier_breakdown": {
-    "semantic_router": 97,
-    "embedding": 1,
-    "llm": 3,
+    "semantic_router": 96,
+    "embedding": 2,
+    "llm": 2,
     "embedding_fallback": 0,
-    "rejected": 5,
-    "llm_abstained": 3
+    "rejected": 6,
+    "llm_abstained": 2
   },
   "accuracy_by_category": {
     "clean": {
@@ -56,13 +56,13 @@
     },
     "2": {
       "cases": 10,
-      "passed": 10,
-      "acc_pct": 100.0
+      "passed": 9,
+      "acc_pct": 90.0
     },
     "3": {
       "cases": 6,
-      "passed": 5,
-      "acc_pct": 83.3
+      "passed": 6,
+      "acc_pct": 100.0
     },
     "4": {
       "cases": 5,
@@ -72,35 +72,15 @@
   },
   "failures": [
     {
-      "case_idx": 40,
-      "label": "Register + aid + transcript",
-      "query": "I need to add a class for spring, check my aid package, and pull up my academic record",
+      "case_idx": 30,
+      "label": "Registration + financial aid",
+      "query": "Spring registration opens soon and I want to check what aid I qualify for",
       "results": [
         {
-          "intent": "add a class for spring",
+          "intent": "check financial aid eligibility",
           "expected": "student_center",
           "got": "student_center",
-          "confidence": 0.4771,
-          "needs_clarification": false,
-          "routed_by": "semantic_router",
-          "status": "PASS",
-          "expects_clarification": false
-        },
-        {
-          "intent": "view aid package",
-          "expected": "financial_aid_assistance",
-          "got": "student_center",
-          "confidence": 0.5263,
-          "needs_clarification": false,
-          "routed_by": "semantic_router",
-          "status": "FAIL",
-          "expects_clarification": false
-        },
-        {
-          "intent": "view academic record",
-          "expected": "view_unofficial_transcript",
-          "got": "view_unofficial_transcript",
-          "confidence": 0.6739,
+          "confidence": 0.7533,
           "needs_clarification": false,
           "routed_by": "semantic_router",
           "status": "PASS",

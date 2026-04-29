@@ -22,7 +22,7 @@ import sys
 import json
 from agent_registry_loader import load_agents
 from router import AgentRouter
-from orchestrator import IntentOrchestrator
+from orchestrator import IntentOrchestrator, init_quality_gate
 
 # ---------------------------------------------------------------------------
 # TEST CASES
@@ -448,6 +448,7 @@ def run_tests(user_role: str = "student"):
     agents       = load_agents("agent_registry.json")
     router       = AgentRouter(agents)
     orchestrator = IntentOrchestrator(router)
+    init_quality_gate(agents)
     print(grey(f"  {len(agents)} agents loaded.\n"))
 
     buckets     = {1: [], 2: [], 3: [], 4: []}

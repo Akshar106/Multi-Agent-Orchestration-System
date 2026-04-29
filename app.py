@@ -2,7 +2,7 @@ import time
 import streamlit as st
 from agent_registry_loader import load_agents
 from router import AgentRouter
-from orchestrator import IntentOrchestrator, sanitize_query, assess_query_quality
+from orchestrator import IntentOrchestrator, sanitize_query, assess_query_quality, init_quality_gate
 from logger import (
     generate_session_id,
     log_query,
@@ -35,6 +35,9 @@ def initialize_system():
     agents       = load_agents("agent_registry.json")
     router       = AgentRouter(agents)
     orchestrator = IntentOrchestrator(router)
+    # Wire agent knowledge into the quality gate so the LLM and embedding
+    # pre-filter both know what agents actually exist.
+    init_quality_gate(agents)
     # Warm up: run a silent dummy query so the Tier 1 index and embedding
     # model are fully initialised before the first real user request.
     try:

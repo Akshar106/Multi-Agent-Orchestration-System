@@ -257,9 +257,12 @@ ROUTE_UTTERANCES = {
         "What is my registration date and time?",
         "How do I find my enrollment window?",
 
-        # Financial aid (summary view in student center only)
+        # Financial aid status / eligibility (SIS summary view only — applying goes to financial_aid_assistance)
         "Where do I see my financial aid summary in student center?",
-        "How do I view my aid awards in SIS?",
+        "How do I check my financial aid eligibility?",
+        "I want to see what financial aid I qualify for",
+        "Where do I check if I'm eligible for aid?",
+        "How do I check my financial aid status in SIS?",
 
         # General
         "How do I access student center?",
@@ -842,7 +845,6 @@ ROUTE_UTTERANCES = {
         "Where do I complete my FAFSA?",
         "I need help with the FAFSA application",
         "What financial aid options are available?",
-        "How do I check my financial aid status?",
         "I want to apply for student loans",
         "Where do I find information about grants?",
         "How do I accept my financial aid package?",
@@ -858,11 +860,11 @@ ROUTE_UTTERANCES = {
         "I need to understand my financial aid offer",
         "Where do I submit financial aid documents?",
         "I want to view my financial aid package",
-        "How do I check my aid package?",
         "I need to see my financial aid award details",
         "Where do I find my financial aid offer letter?",
         "I want to review my federal aid package",
-        "How do I see what financial aid I was offered?",
+        "How do I see what financial aid I was awarded?",
+        "Where do I view my aid package details?",
     ],
 
     # -------------------------------------------------------------------------
@@ -1058,6 +1060,13 @@ ROUTE_UTTERANCES = {
     # rejection before any wrong agent is returned.
     # -------------------------------------------------------------------------
     "__out_of_scope__": [
+        # Food delivery (not the same as IU dining meal plans)
+        "I need a pizza delivered to my dorm",
+        "order food delivery to my room",
+        "get DoorDash delivered on campus",
+        "order UberEats to my dorm",
+        "food delivery near campus",
+        "order takeout to my residence hall",
         # Parking
         "appeal my parking ticket",
         "contest a parking ticket from IU",
