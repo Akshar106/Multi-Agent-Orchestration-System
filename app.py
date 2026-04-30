@@ -133,7 +133,7 @@ if st.button("Route Query") and query_input:
         )
         st.stop()
 
-    if quality["quality"] in ("vague", "too_short"):
+    if quality["quality"] == "vague":
         clarifying = quality.get("clarifying_question")
         if clarifying:
             st.warning(f"**Query needs more detail**  \n\n💬 {clarifying}")
@@ -165,7 +165,11 @@ if st.button("Route Query") and query_input:
 
     # ── 5. Log to file ─────────────────────────────────────────────────────
     log_query(st.session_state.session_id, query, user_role, results,
-              latency_ms=latency_ms)
+              latency_ms=_total_ms, latency_breakdown={
+                  "quality_gate_ms": _t_quality_ms,
+                  "intent_split_ms": _t_split_ms,
+                  "routing_ms":      latency_ms,
+              })
 
     # ── 6. Persist in session state so UI survives Streamlit reruns ────────
     st.session_state.current_query   = query
