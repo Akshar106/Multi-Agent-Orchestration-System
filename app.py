@@ -72,6 +72,9 @@ if "intent_feedback_given" not in st.session_state:
 if "session_feedback_submitted" not in st.session_state:
     st.session_state.session_feedback_submitted = False
 
+if "current_latency" not in st.session_state:
+    st.session_state.current_latency = None
+
 # -----------------------------
 # USER ROLE
 # -----------------------------
@@ -100,7 +103,9 @@ if st.button("Route Query") and query_input:
         st.stop()
 
     # ── 2. Quality gate — catch garbage before touching the router ─────────
+    _t_quality_start = time.perf_counter()
     quality = assess_query_quality(query)
+    _t_quality_ms = round((time.perf_counter() - _t_quality_start) * 1000, 1)
 
     if quality["quality"] == "gibberish":
         st.error(
@@ -146,13 +151,17 @@ if st.button("Route Query") and query_input:
 
     # ── 3. Split Intents ───────────────────────────────────────────────────
     with st.spinner("Splitting intents..."):
+        _t_split_start = time.perf_counter()
         intents = orchestrator.split_intents(query)
+        _t_split_ms = round((time.perf_counter() - _t_split_start) * 1000, 1)
 
     # ── 4. Route Intents (with latency measurement) ────────────────────────
     with st.spinner("Routing intents..."):
         t0         = time.perf_counter()
         results    = orchestrator.route_intents(intents, user_role=user_role)
         latency_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+    _total_ms = round(_t_quality_ms + _t_split_ms + latency_ms, 1)
 
     # ── 5. Log to file ─────────────────────────────────────────────────────
     log_query(st.session_state.session_id, query, user_role, results,
@@ -162,6 +171,12 @@ if st.button("Route Query") and query_input:
     st.session_state.current_query   = query
     st.session_state.current_intents = intents
     st.session_state.current_results = results
+    st.session_state.current_latency = {
+        "quality_gate_ms": _t_quality_ms,
+        "intent_split_ms": _t_split_ms,
+        "routing_ms":      latency_ms,
+        "total_ms":        _total_ms,
+    }
     st.session_state.intent_feedback_given      = {}
     st.session_state.session_feedback_submitted = False
 
@@ -286,6 +301,18 @@ if st.session_state.current_results:
                 st.error("Thanks! Logged for review ❌")
 
         st.write("---")
+
+
+    # ── Latency Breakdown ─────────────────────────────────────────────
+    st.divider()
+    if st.session_state.current_latency:
+        lat = st.session_state.current_latency
+        st.subheader("Pipeline Latency")
+        col_q, col_s, col_r, col_t = st.columns(4)
+        col_q.metric("Quality Gate",   f"{lat['quality_gate_ms']} ms")
+        col_s.metric("Intent Splitting", f"{lat['intent_split_ms']} ms")
+        col_r.metric("Routing",        f"{lat['routing_ms']} ms")
+        col_t.metric("Total",          f"{lat['total_ms']} ms")
 
     # ================================================================
     # OVERALL SESSION FEEDBACK
