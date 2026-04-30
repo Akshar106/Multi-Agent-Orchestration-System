@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 #   > VALID_THRESHOLD → clearly in-scope, skip LLM entirely
 #   in between        → ambiguous, escalate to LLM
 OOS_THRESHOLD   = 0.10   # below this: nothing in the system matches at all
-VALID_THRESHOLD = 0.55   # above this: confident enough to skip the LLM gate
+VALID_THRESHOLD = 0.40   # above this: confident enough to skip the LLM gate
 
 # Agents are injected at startup via init_quality_gate().
 # Stored as (name, description) pairs for the LLM prompt.
