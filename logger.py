@@ -41,17 +41,20 @@ def generate_session_id() -> str:
 # Query Logging  (query_logs.jsonl)
 # ---------------------------------------------------------------------------
 def log_query(session_id: str, query: str, user_role: str, results: list,
-              latency_ms: float = 0.0) -> None:
+              latency_ms: float = 0.0, latency_breakdown: dict = None) -> None:
     """
     Appends one JSON line to query_logs.jsonl.
     Uses an exclusive file lock to prevent concurrent write corruption.
+    latency_ms should be the TOTAL pipeline latency (quality + split + routing).
+    latency_breakdown optionally records per-stage timings.
     """
     entry = {
-        "session_id": session_id,
-        "timestamp":  datetime.now().isoformat(),
-        "query":      query,
-        "user_role":  user_role,
-        "latency_ms": latency_ms,
+        "session_id":        session_id,
+        "timestamp":         datetime.now().isoformat(),
+        "query":             query,
+        "user_role":         user_role,
+        "latency_ms":        latency_ms,
+        "latency_breakdown": latency_breakdown or {},
         "intents": [
             {
                 "intent":              r["intent"],
