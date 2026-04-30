@@ -199,8 +199,10 @@ class AgentRouter:
 
         # Apply role penalty BEFORE threshold check so the logged confidence
         # is always the post-penalty value and stays consistent.
+        # Uses is_accessible_by() which maps singular role names ("student") to the
+        # plural tags used in primary_users ("students") via ROLE_ACCESS_MAP.
         if user_role and agent.primary_users:
-            if user_role.lower() not in [u.lower() for u in agent.primary_users]:
+            if not agent.is_accessible_by(user_role):
                 score -= 0.05
 
         if score < self.SEMANTIC_CONFIDENCE:
@@ -266,9 +268,9 @@ class AgentRouter:
                     scores[i] -= self.NEGATIVE_PENALTY * 0.75
                     break
 
-            # Role soft filter
+            # Role soft filter — same ROLE_ACCESS_MAP logic as Tier 1
             if user_role and agent.primary_users:
-                if user_role.lower() not in [u.lower() for u in agent.primary_users]:
+                if not agent.is_accessible_by(user_role):
                     scores[i] -= 0.05
 
         sorted_indices = np.argsort(scores)[::-1]
