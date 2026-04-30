@@ -126,7 +126,7 @@ def _embedding_prefilter(query: str) -> dict | None:
 def _llm_assess_quality(query: str) -> dict | None:
     """
     Layer 3: LLM quality assessment with full agent context injected.
-    Only called for queries in the ambiguous similarity band (0.15–0.55).
+    Only called for queries in the ambiguous similarity band (OOS_THRESHOLD–VALID_THRESHOLD).
     Returns None if the LLM is unavailable or returns bad JSON.
     """
     if not _AGENT_CATALOG:
