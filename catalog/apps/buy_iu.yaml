@@ -1,0 +1,49 @@
+id: buy_iu
+name: BUY.IU
+url: https://solutions.sciquest.com/apps/Router/ShoppingDashboard
+category: Procurement
+owner: null
+audience:
+- staff
+- faculty
+restricted_to: []
+summary: >-
+  IU's procurement system for university purchasing: requisitions, purchase orders, contracts and approved
+  vendors.
+tasks:
+- create a purchase requisition for university purchases
+- submit and track purchase orders
+- manage supplier contracts or set up a new supplier
+- buy from approved vendors with department funds
+not_for:
+- task: travel reimbursement and p-card reconciliation
+  use: emburse_enterprise
+- task: buying and selling personal items between people
+  use: buy_sell_trade
+- task: student tuition billing
+  use: bursar_bill
+aliases:
+- BUY.IU
+- BuyIU
+- procurement
+- requisition
+- purchase order
+examples:
+- How do I create a purchase requisition?
+- I need to submit a purchase order
+- Where do I buy office supplies for my department?
+- How do I order equipment through the university?
+- I need to find an approved vendor
+- Where do I manage purchase orders?
+- How do I check the status of my requisition?
+- I need to order lab supplies
+- Where is the university procurement system?
+- How do I use BUY.IU?
+- I need to create a new supplier request
+- How do I manage contracts in the procurement system?
+- Where do I submit a purchasing request?
+- I need to buy something for my department
+- How do I approve a purchase requisition?
+- Where do I find the university supplier catalog?
+- I need to check my pending purchase orders
+- How do I order through the IU procurement portal?

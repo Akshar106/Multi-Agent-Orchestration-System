@@ -1,0 +1,39 @@
+id: rt_projects
+name: RT Projects
+url: https://projects.rt.iu.edu/
+category: Research Tools
+owner: null
+audience:
+- researchers
+restricted_to: []
+summary: >-
+  RT Projects: request and manage Research Technologies resources such as HPC allocations, research storage
+  and project members.
+tasks:
+- request an allocation on IU high-performance computing (HPC) systems
+- get more research storage
+- add or remove people on my research computing project
+- create a new research computing project
+not_for:
+- task: a graphical remote desktop session
+  use: research_desktop
+aliases:
+- RT Projects
+- Research Technologies
+- HPC allocation
+examples:
+- Where do I request HPC access?
+- How do I apply for research computing resources?
+- I need storage allocation for my research project
+- Where do I manage my research technology project?
+- How do I request access to research systems?
+- I need to create a new research computing project
+- Where do I manage HPC allocations?
+- How do I get access to IU storage systems?
+- I need to request research technology resources
+- Where is RT Projects?
+- How do I manage my research computing allocations?
+- I need to add team members to my research project
+- Where do I check my HPC allocation usage?
+- How do I renew my research computing access?
+- I need to request more storage for my project

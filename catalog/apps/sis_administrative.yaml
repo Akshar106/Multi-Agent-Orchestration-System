@@ -1,0 +1,43 @@
+id: sis_administrative
+name: Student Information System (Administrative)
+url: https://sis-admin.iu.edu
+category: Administrative
+owner: null
+audience:
+- administrators
+- registrar staff
+restricted_to:
+- faculty
+- staff
+summary: >-
+  The back-office Student Information System that registrar, admissions and administrative staff use to
+  manage student records.
+tasks:
+- update a student's academic record as staff
+- process admission decisions
+- post degrees and run degree processing
+- process registration exceptions and workflows for students
+- process financial aid and advising data administratively
+not_for:
+- task: a student managing their own enrollment
+  use: student_center
+aliases:
+- SIS Administrative
+- admin SIS
+- administrative SIS
+examples:
+- How do I process admissions applications?
+- Where do staff run degree audit reports for advisees in the admin system?
+- I need to manage student records
+- How do I update a student's academic record?
+- Where do I process administrative enrollment?
+- I need to access the admissions system
+- How do I manage student advising data?
+- Where do I process degree conferrals?
+- I need to update registration workflows
+- How do I manage financial aid processing as an admin?
+- Where do I access the administrative SIS?
+- I need to pull student records for reporting
+- How do I handle academic exceptions in SIS?
+- Where do I manage batch enrollment?
+- I need administrative access to student information

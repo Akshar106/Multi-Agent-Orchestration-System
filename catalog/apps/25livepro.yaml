@@ -1,0 +1,43 @@
+id: 25livepro
+name: 25LivePro
+url: https://25live.collegenet.com/pro/iu#!/home/search/event/list
+category: Campus Services
+owner: null
+audience:
+- staff
+- faculty
+- registrars
+restricted_to: []
+summary: '25Live: schedule rooms, events and campus spaces; registrars use it to assign classrooms.'
+tasks:
+- reserve a room, classroom, auditorium or lecture hall for a meeting or event
+- check whether a room is available
+- (registrar) assign classrooms to course sections
+not_for:
+- task: find campus events to attend
+  use: events_calendar
+- task: dorm rooms
+  use: housing
+aliases:
+- 25Live
+- 25LivePro
+- room reservation
+examples:
+- I need to book a conference room for a meeting
+- How do I reserve a room on campus?
+- Where do I schedule a classroom?
+- I want to book a meeting room
+- How do I reserve space for an event?
+- Where do I schedule a room for my department?
+- I need to reserve a lecture hall
+- How do I check room availability?
+- Where do I book event space on campus?
+- I need to schedule a classroom for a workshop
+- How do I reserve a conference room?
+- Where do I manage room reservations?
+- I want to schedule a space for a student event
+- How do I cancel a room reservation?
+- Where do I find available rooms for a meeting?
+- I need to book a room for a presentation
+- How do I request a room through 25Live?
+- Where do I reserve campus resources?

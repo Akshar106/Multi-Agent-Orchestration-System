@@ -1,0 +1,38 @@
+id: research_desktop
+name: Research Desktop
+url: https://servicenow.iu.edu/kb
+category: Research Tools
+owner: null
+audience:
+- researchers
+- students
+restricted_to: []
+summary: >-
+  Research Desktop (RED): a graphical remote desktop on IU's supercomputers for running applications and
+  moving data.
+tasks:
+- open a graphical (GUI) desktop on IU supercomputers
+- run research software such as MATLAB remotely
+- transfer data to and from the supercomputer
+not_for:
+- task: request HPC allocations, project storage or add project members
+  use: rt_projects
+aliases:
+- Research Desktop
+- RED
+examples:
+- I need to access IU supercomputing resources
+- How do I use the research desktop?
+- Where do I access Carbonate?
+- I want to run jobs on the supercomputer
+- How do I connect to remote research computing?
+- I need to use HPC resources at IU
+- Where do I access the graphical supercomputing interface?
+- How do I transfer data to the research environment?
+- I need remote access to computing resources
+- Where do I use the virtual research desktop?
+- How do I access high-performance computing?
+- I need to run a simulation on IU's supercomputer
+- Where do I submit batch jobs?
+- How do I get started with research computing at IU?
+- I need access to GPU computing resources

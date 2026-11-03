@@ -1,0 +1,44 @@
+id: iu_scholarships
+name: IU Scholarships
+url: https://iu.academicworks.com/users/sign_in#applicants_and_administrators
+category: Financial Services
+owner: null
+audience:
+- students
+restricted_to: []
+summary: Search for, apply to and manage IU scholarships.
+tasks:
+- search for scholarships I can apply to
+- apply for a scholarship
+- check the status of a scholarship application
+- accept or manage scholarship offers
+not_for:
+- task: FAFSA, grants and loans
+  use: financial_aid_assistance
+- task: pay my bill
+  use: bursar_bill
+aliases:
+- IU Scholarships
+- scholarship portal
+examples:
+- What scholarships does IU offer?
+- How do I apply for a scholarship?
+- Where do I find available scholarships?
+- I want to browse IU scholarships
+- How do I search for scholarships?
+- Where is the scholarship application portal?
+- I need to apply for financial awards
+- How do I check my scholarship status?
+- Are there any scholarships for my major?
+- Where do I find IU Foundation scholarships?
+- I want to see what scholarships I qualify for
+- How do I apply for merit scholarships?
+- Where do I manage my scholarship applications?
+- I need to find funding opportunities
+- How do I renew my scholarship?
+- What are the scholarship deadlines?
+- Where is AcademicWorks?
+- I want to apply for need-based scholarships
+- How do I find departmental scholarships?
+- Are there scholarships for graduate students?
+- I need to check if I got a scholarship

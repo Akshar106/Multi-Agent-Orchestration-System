@@ -1,0 +1,38 @@
+id: hrms_portal
+name: HRMS Portal
+url: https://apps.iu.edu/hredoc-prd/Index.do
+category: HR & Payroll
+owner: null
+audience:
+- staff
+- hr administrators
+restricted_to: []
+summary: 'HR administration in PeopleSoft HRMS: process personnel eDocs and update employee records.'
+tasks:
+- start or approve personnel eDocs such as hires, job changes and salary changes
+- update an employee's position or personnel record
+- process new-hire paperwork as HR staff
+not_for:
+- task: my own paycheck, benefits or address
+  use: employee_center
+aliases:
+- HRMS
+- HRMS Portal
+- eDocs
+- PeopleSoft HR
+examples:
+- Where do I process HR documents?
+- How do I submit an eDoc?
+- I need to update employee records in HRMS
+- Where is the HRMS eDocs system?
+- How do I process a personnel document?
+- I need to submit an HR electronic document
+- Where do I manage employee information in PeopleSoft?
+- How do I access HRMS?
+- I need to process a hiring eDoc
+- Where do I update personnel records?
+- How do I submit a position change document?
+- I need to access PeopleSoft HRMS
+- Where do I process employee status changes?
+- How do I create an HR eDoc?
+- I need to update an employee's record

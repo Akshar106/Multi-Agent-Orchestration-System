@@ -1,0 +1,46 @@
+id: buy_sell_trade
+name: Buy/Sell/Trade (IU Classifieds)
+url: https://classifieds.iu.edu/classifieds/postings?continue=
+category: Campus Services
+owner: null
+audience:
+- students
+- staff
+- faculty
+restricted_to: []
+summary: >-
+  IU Classifieds: post or browse listings to buy and sell items, find roommates, and find or offer tutoring.
+tasks:
+- buy or sell used items such as textbooks, furniture and bikes with other IU people
+- find a roommate
+- find a tutor or advertise tutoring
+- browse campus marketplace listings
+not_for:
+- task: university purchasing
+  use: buy_iu
+- task: apply for on-campus housing
+  use: housing
+aliases:
+- Buy/Sell/Trade
+- IU Classifieds
+- classifieds
+- marketplace
+examples:
+- I want to sell my old textbooks
+- Where do I post something for sale on campus?
+- How do I find a roommate?
+- I need a tutor for my class
+- Where are the IU classifieds?
+- I want to buy used furniture from another student
+- How do I list an item for sale?
+- Where do I find campus marketplace listings?
+- I need to find someone selling a bike
+- How do I post a classified ad at IU?
+- I want to sell my old laptop
+- Where do I look for roommate postings?
+- I need to find a sublease
+- How do I browse items for sale on campus?
+- I want to trade textbooks with someone
+- Where can I find free stuff on campus?
+- I need to sell my parking pass
+- How do I find a tutor on the IU marketplace?

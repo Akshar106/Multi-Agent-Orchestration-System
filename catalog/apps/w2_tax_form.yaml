@@ -1,0 +1,40 @@
+id: w2_tax_form
+name: W-2 Tax Form
+url: https://hrms.iu.edu/psc/PH1PRD/EMPLOYEE/HRMS/c/PY_EMPL_FL.PY_W2_YE_FORM_FL.GBL
+category: HR & Payroll
+owner: null
+audience:
+- staff
+- faculty
+- student employees
+restricted_to: []
+summary: Download current and past W-2 wage and tax statements from IU employment, including student jobs.
+tasks:
+- download or view my W-2
+- get a past year's W-2 for my taxes
+- check whether my W-2 is available
+not_for:
+- task: pay stubs and paycheck history
+  use: employee_center
+aliases:
+- W-2
+- W2
+- wage and tax statement
+- tax form
+examples:
+- Where do I download my W-2 tax form?
+- How do I access my W2?
+- I need my tax form from IU
+- Where do I find my W-2 for this year?
+- How do I view my year-end tax document?
+- I need to print my W-2
+- Where do I get my IRS W-2 form?
+- How do I access my previous year's W-2?
+- I need my W2 for filing taxes
+- Where is my tax form?
+- How do I find my W-2 from last year?
+- I need to download my tax documents from IU
+- Where do I view my W-2 online?
+- I can't find my W-2 form
+- How do I get a copy of my W-2?
+- I need my W2 for my tax return

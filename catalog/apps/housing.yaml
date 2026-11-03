@@ -1,0 +1,43 @@
+id: housing
+name: Housing Service Center
+url: https://indiana.starrezhousing.com/StarRezPortalXIndianapolis/
+category: Campus Services
+owner: null
+audience:
+- students
+restricted_to: []
+summary: 'Housing Service Center: apply for on-campus housing and manage residence hall assignments.'
+tasks:
+- apply for on-campus housing or dorms and see the deadlines
+- check or change my room or residence hall assignment
+- manage my housing application
+not_for:
+- task: meal plans
+  use: iu_dining_meal_plans
+- task: off-campus roommates or sublets
+  use: buy_sell_trade
+aliases:
+- Housing
+- Residential Programs and Services
+- RPS
+- dorms
+- residence halls
+examples:
+- Where do I apply for student housing?
+- How do I submit a housing application?
+- I want to live on campus
+- Where do I sign up for a dorm room?
+- How do I apply for residence hall housing?
+- I need to find student housing
+- Where do I check my housing application status?
+- I want to apply for on-campus housing
+- How do I select a room in the residence hall?
+- Where do I manage my housing assignment?
+- I need to request a room change
+- How do I apply for housing at IU?
+- Where is the housing portal?
+- I want to view available dorm rooms
+- How do I choose my roommate for housing?
+- I need to cancel my housing application
+- Where do I check my room assignment?
+- How do I extend my housing contract?

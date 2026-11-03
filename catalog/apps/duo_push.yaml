@@ -1,0 +1,52 @@
+id: duo_push
+name: Duo Push (Two-Step Login)
+url: https://duo.iu.edu
+category: IT Services
+owner: null
+audience:
+- students
+- faculty
+- staff
+restricted_to: []
+summary: 'Duo two-step login: approve sign-ins and manage the devices used for two-factor authentication.'
+tasks:
+- set up two-step login or two-factor authentication
+- add, replace or remove a Duo device, for example a new phone
+- fix Duo push notifications that don't arrive
+- report login approval requests I didn't make
+not_for:
+- task: a locked or compromised IU account and passwords
+  use: uits_support
+- task: email
+  use: exchange_online
+aliases:
+- Duo
+- Duo Push
+- two-step login
+- 2FA
+- MFA
+examples:
+- I am having trouble with two-factor authentication
+- How do I set up Duo on my new phone?
+- I can't receive Duo push notifications
+- Where do I manage my Duo devices?
+- My Duo authentication isn't working
+- How do I add a new device to Duo?
+- I got a new phone and need to set up Duo again
+- Where do I configure two-step login?
+- How do I verify my login with Duo?
+- I'm locked out because of Duo
+- How do I change my default Duo device?
+- I need to remove an old device from Duo
+- Where do I manage my two-factor authentication?
+- Duo keeps timing out
+- How do I use Duo without a smartphone?
+- I need a Duo bypass code
+- My Duo app stopped working after an update
+- How do I re-activate Duo push?
+- My phone broke and I can't complete two-step login
+- I lost my phone and can't log in with Duo
+- My phone is broken so I can't do two-factor authentication for IU
+- I can't access my account because my Duo device is gone
+- I dropped my phone and now two-step login doesn't work
+- Phone is damaged and I'm locked out of two-step login

@@ -1,0 +1,48 @@
+id: financial_aid_assistance
+name: Financial Aid Assistance
+url: https://studentcentral.indiana.edu/pay-for-college/apply-financial-aid/index.html
+category: Financial Services
+owner: null
+audience:
+- students
+restricted_to: []
+summary: 'Financial aid help: FAFSA, aid eligibility, grants, loans and the aid package.'
+tasks:
+- apply for financial aid or complete the FAFSA
+- check what aid I qualify for and my aid package
+- understand grants and student loans
+- handle FAFSA verification
+not_for:
+- task: pay my bill
+  use: bursar_bill
+- task: scholarship applications
+  use: iu_scholarships
+aliases:
+- Financial Aid
+- FAFSA
+- student aid
+examples:
+- How do I apply for financial aid?
+- Where do I complete my FAFSA?
+- I need help with the FAFSA application
+- What financial aid options are available?
+- I want to apply for student loans
+- Where do I find information about grants?
+- How do I accept my financial aid package?
+- I need to apply for federal student aid
+- Where do I get help with financial aid?
+- How do I appeal my financial aid decision?
+- I need more funding for college
+- Where do I apply for a Pell Grant?
+- How do I verify my FAFSA information?
+- I want to learn about work-study options
+- Where do I find loan repayment information?
+- How do I apply for need-based aid?
+- I need to understand my financial aid offer
+- Where do I submit financial aid documents?
+- I want to view my financial aid package
+- I need to see my financial aid award details
+- Where do I find my financial aid offer letter?
+- I want to review my federal aid package
+- How do I see what financial aid I was awarded?
+- Where do I view my aid package details?

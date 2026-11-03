@@ -17,3 +17,11 @@ __pycache__/
 
 # Project-specific
 .claude
+
+# Eval reports — keep only the named baselines
+evals/reports/*
+!evals/reports/baseline-*.json
+
+# v2 router runtime data: request/feedback database, embedding cache
+data/
+.cache/

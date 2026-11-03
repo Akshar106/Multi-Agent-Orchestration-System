@@ -1,0 +1,53 @@
+id: igps_plan
+name: iGPS Plan (Student)
+url: https://sisjee.iu.edu/sisigps-prd/web/igps/plan/full/
+category: Academic Planning
+owner: null
+audience:
+- students
+restricted_to: []
+summary: >-
+  Long-term degree planning: multi-semester plans, degree maps, requirement tracking and course shopping
+  carts for future terms.
+tasks:
+- plan courses across several semesters or build a four-year plan
+- see which requirements I still need to graduate and whether I'm on track
+- explore the degree map for a major
+- search future classes and prepare a shopping cart before registration
+not_for:
+- task: add, drop or swap classes this semester
+  use: student_center
+- task: book a meeting with an advisor
+  use: student_appointment_scheduler
+aliases:
+- iGPS
+- iGPS Plan
+- degree map
+- academic plan
+examples:
+- I want to plan my courses for the next 4 semesters
+- How do I create an academic plan?
+- Where do I build my degree roadmap?
+- I need to plan which classes to take next year
+- How do I use iGPS?
+- I want to explore degree maps
+- Where do I add courses to my shopping cart?
+- How do I plan my semester schedule?
+- I need a long-term course plan
+- Where do I see my degree progress?
+- I want to map out my remaining requirements
+- How do I search for classes in iGPS?
+- Where do I plan my course sequence?
+- I need to see what courses I have left
+- How do I track my degree completion?
+- I want to plan courses for multiple semesters
+- Where do I explore what classes to take?
+- How do I create a shopping cart for registration?
+- I need to plan my academic path
+- I want to do a degree audit
+- Where do I see my degree audit?
+- How do I check my degree audit for my major?
+- I need to run a degree audit to see what I still need
+- Where do I view my academic requirements audit?
+- Show me my degree audit progress
+- I want to see which degree requirements I've completed

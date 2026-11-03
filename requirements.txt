@@ -1,8 +1,22 @@
-streamlit
-semantic-router
-sentence-transformers
-numpy
-python-dotenv
-requests
-torch
-rapidfuzz
+# Pinned to the versions verified together on Python 3.10.
+# Shared
+numpy==1.26.4
+python-dotenv==1.2.2
+requests==2.33.1
+sentence-transformers==5.4.1
+torch==2.11.0
+PyYAML==6.0.3
+streamlit==1.57.0
+
+# v2 router service (oneiu_router/)
+fastapi==0.162.0
+uvicorn==0.46.0
+pydantic==2.12.5
+
+# v1 router (router.py, app.py)
+semantic-router==0.1.12
+rapidfuzz==3.14.5
+
+# Tests
+pytest==9.2.0
+httpx==0.28.1

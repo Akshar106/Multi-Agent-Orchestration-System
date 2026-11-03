@@ -1,0 +1,44 @@
+id: faculty_center
+name: Faculty Center
+url: https://iuself.iu.edu/psp/PSFAC/SISSELFSERVICE/CS/c/SA_LEARNING_MANAGEMENT.SS_FACULTY.GBL
+category: Academic
+owner: null
+audience:
+- faculty
+restricted_to: []
+summary: >-
+  Faculty Center: instructors submit final grades, view rosters and teaching schedules, and manage enrollment
+  and waitlists.
+tasks:
+- submit final grades to the registrar
+- view or print class rosters
+- check my teaching schedule
+- see enrollment counts and manage waitlists for my classes
+not_for:
+- task: course content, quizzes and announcements
+  use: canvas
+- task: a student checking their own grades
+  use: canvas
+aliases:
+- Faculty Center
+- grade roster
+- class roster
+examples:
+- Where do I submit grades for my students?
+- How do I enter final grades?
+- I need to view my class roster
+- Where do I print my student roster?
+- How do I check my teaching schedule?
+- I want to see my class enrollment numbers
+- Where do I view the waitlist for my course?
+- How do I manage my course sections?
+- I need to submit midterm grades
+- Where do I access faculty tools?
+- How do I view student enrollment in my class?
+- I need to post grades for the semester
+- Where do I see my assigned courses?
+- How do I check how many students are in my class?
+- I need to download my class roster
+- Where do I manage waitlisted students?
+- How do I access the faculty grading system?
+- I want to view my teaching assignments

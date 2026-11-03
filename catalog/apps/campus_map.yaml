@@ -1,0 +1,47 @@
+id: campus_map
+name: Campus Map and Directions
+url: https://map.iu.edu/iub/index.html
+category: Campus Services
+owner: null
+audience:
+- students
+- staff
+- visitors
+restricted_to: []
+summary: 'IU Bloomington campus map: find buildings and get walking directions on campus.'
+tasks:
+- find where a building is on campus
+- get directions between campus locations
+not_for:
+- task: bus routes and times
+  use: bus_schedule
+- task: events happening on campus
+  use: events_calendar
+aliases:
+- Campus Map
+- IU map
+examples:
+- How do I find a building on campus?
+- Where is the campus map?
+- I need directions to a building
+- How do I get to the library?
+- Where is the student union located?
+- I need to find a classroom building
+- How do I navigate campus?
+- Where do I find a map of IU Bloomington?
+- I'm lost on campus and need directions
+- How do I get to the admissions building?
+- Where is the closest parking garage?
+- I need to find the gym on campus
+- How do I find a specific building at IU?
+- Where is the business school building?
+- I need a campus map
+- How do I get directions between buildings?
+- Where is Ballantine Hall?
+- I need to find the health center on campus
+- Where is the rec center on campus?
+- How do I find the recreational sports center?
+- Where is the SRSC at IU Bloomington?
+- I need to find the campus recreation center
+- Where is the IU gym or fitness center located?
+- Find the rec center location

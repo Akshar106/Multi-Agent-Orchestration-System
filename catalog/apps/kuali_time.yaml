@@ -1,0 +1,62 @@
+id: kuali_time
+name: Kuali Time
+url: https://apps.iu.edu/kpme-prd/Clock.do
+category: HR & Payroll
+owner: null
+audience:
+- staff
+- student employees
+- supervisors
+restricted_to: []
+summary: >-
+  IU timekeeping: employees, including student employees, log work hours and submit timesheets; supervisors
+  approve them.
+tasks:
+- clock in or out and log hours worked
+- fix or edit hours on a timesheet
+- submit a timesheet or timecard for the pay period
+- (supervisors) approve or correct employees' time before payroll
+- review past time entries
+not_for:
+- task: paycheck amounts and pay stubs
+  use: employee_center
+- task: W-2 tax forms
+  use: w2_tax_form
+- task: travel reimbursement
+  use: emburse_enterprise
+aliases:
+- Kuali Time
+- Kuali
+- timesheet
+- timecard
+- time clock
+examples:
+- Where do I clock in for my student job?
+- How do I clock in?
+- I need to clock out
+- I forgot to clock in this morning
+- How do I punch in for work?
+- Where do I log my start time?
+- How do I fill out my timesheet?
+- I need to submit my timecard
+- Where do I log my work hours?
+- How do I edit my timesheet?
+- I made a mistake on my timesheet
+- I need to correct my hours
+- How do I add hours to my timesheet?
+- Where do I enter my work hours for the week?
+- I forgot to log my hours yesterday
+- How do I submit my time for approval?
+- I want to check my past timesheets
+- Where do I see my hours for last pay period?
+- How do I view my time history?
+- I need to review my previous time entries
+- How do I approve my employee's timesheet?
+- I need to approve time entries for my student workers
+- Where do I review timesheets as a supervisor?
+- How do I reject a timesheet entry?
+- What is Kuali Time?
+- I need help with my timesheet
+- The timesheet system isn't working
+- How do I access the timekeeping system?
+- I can't log into Kuali Time

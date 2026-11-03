@@ -1,0 +1,45 @@
+id: emburse_enterprise
+name: Emburse Enterprise
+url: https://app.chromeriver.com/index
+category: Travel & Expense
+owner: null
+audience:
+- staff
+- faculty
+restricted_to: []
+summary: 'Expense management for employees: travel reimbursement, p-card reconciliation and meeting expenses.'
+tasks:
+- get reimbursed for travel, mileage, hotels and conferences
+- file an expense report and submit receipts
+- reconcile p-card (purchasing card) transactions
+- process meeting and catering expenses
+not_for:
+- task: purchasing through requisitions and purchase orders
+  use: buy_iu
+- task: paychecks
+  use: employee_center
+aliases:
+- Emburse
+- Chrome River
+- expense report
+- p-card
+- reimbursement
+examples:
+- I need to submit a travel reimbursement
+- How do I file an expense report?
+- Where do I submit my travel expenses?
+- I need to get reimbursed for a conference trip
+- How do I reconcile my p-card?
+- Where do I submit p-card transactions?
+- I have a meeting expense to report
+- How do I submit receipts for reimbursement?
+- Where do I file a travel expense claim?
+- I need to submit mileage reimbursement
+- How do I create a new expense report?
+- Where do I check my reimbursement status?
+- My travel reimbursement is still pending
+- How do I attach receipts to my expense report?
+- I need to submit hotel and airfare expenses
+- Where is the expense management system?
+- How do I use Emburse?
+- I need to process a p-card reconciliation
