@@ -1,0 +1,42 @@
+id: iu_print_mobile
+name: IU Print (Mobile)
+url: https://mobile.print.iu.edu/myprintcenter/
+category: IT Services
+owner: null
+audience:
+- students
+- staff
+- faculty
+restricted_to: []
+summary: 'Campus printing: upload documents from a phone or laptop and release them at campus print stations.'
+tasks:
+- print a document on a campus printer
+- send a file from my phone or laptop to print
+- release a print job at a print station or computer lab
+not_for:
+- task: (instructors) view or print class rosters
+  use: faculty_center
+aliases:
+- IU Print
+- Mobile Print
+- campus printing
+- print station
+examples:
+- I need to print a document on campus
+- How do I print from my phone?
+- Where do I upload a document to print?
+- I want to use mobile printing
+- How do I release a print job?
+- Where are the campus printers?
+- I need to print my assignment
+- How do I send a document to a campus printer?
+- Where do I pick up my print job?
+- I want to print something from my laptop
+- How does IU mobile printing work?
+- I need to print a PDF on campus
+- Where do I print wirelessly at IU?
+- How do I check my print balance?
+- I sent a print job but can't find it
+- I need to print double-sided
+- Where is the nearest printer on campus?
+- How do I print in color on campus?

@@ -1,0 +1,40 @@
+id: advising_records
+name: Advising Records (AdRx)
+url: https://adrx.iu.edu/
+category: Academic Support
+owner: null
+audience:
+- faculty
+- staff
+restricted_to:
+- faculty
+- staff
+summary: >-
+  AdRx: the advising data hub for faculty and staff advisors, with student success, retention and completion
+  data and alerts.
+tasks:
+- view advising data and notes for my advisees
+- review retention risk and student success alerts
+- look up completion and retention metrics for a program
+not_for:
+- task: a student booking time with an advisor
+  use: student_appointment_scheduler
+aliases:
+- AdRx
+- Advising Records
+examples:
+- Where do I access advising records?
+- How do I view student success data?
+- I need to check retention tracking for my advisees
+- Where is the advising data hub?
+- How do I use AdRx?
+- I need to pull up a student's advising history
+- Where do I access the faculty advising system?
+- How do I track student completion goals?
+- I need advising data for my department
+- Where do I log an advising interaction?
+- How do I view student retention metrics?
+- I need to check my advisee's progress
+- Where do I find student success metrics?
+- How do I access the advising action center?
+- I want to review student advising notes

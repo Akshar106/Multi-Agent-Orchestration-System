@@ -1,0 +1,35 @@
+id: confluence
+name: Confluence
+url: https://uisapp2.iu.edu/confluence-prd/index.action#all-updates
+category: IT & Collaboration
+owner: null
+audience:
+- staff
+- faculty
+restricted_to: []
+summary: 'Confluence: IU''s team wiki for documentation, knowledge bases and shared project pages.'
+tasks:
+- create or edit pages in a team wiki or Confluence space
+- find internal documentation and manuals
+- share meeting notes with a team
+not_for: []
+aliases:
+- Confluence
+- wiki
+- knowledge base
+examples:
+- Where do I find project documentation?
+- How do I access the team wiki?
+- I need to read the department knowledge base
+- Where is Confluence?
+- How do I create a new Confluence page?
+- I need to update documentation on Confluence
+- Where do I find team meeting notes?
+- How do I search for a page in Confluence?
+- I need to collaborate on a document with my team
+- Where is the internal knowledge base?
+- How do I share a page on Confluence?
+- I need to access project pages
+- Where do I find process manuals?
+- How do I edit a Confluence wiki page?
+- I need to create documentation for my project

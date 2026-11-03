@@ -1,0 +1,51 @@
+id: iu_dining_meal_plans
+name: IU Dining Meal Plans (IUB)
+url: https://rps-cde.eas.iu.edu/online
+category: Campus Services
+owner: null
+audience:
+- students
+restricted_to: []
+summary: >-
+  IU Bloomington dining: buy or change a meal plan, add Dining Dollars, and see balances and transactions.
+tasks:
+- buy a meal plan
+- change or upgrade my meal plan
+- add Dining Dollars or money to my dining account
+- check my dining balance, swipes and transaction history
+not_for:
+- task: restaurant recommendations off campus
+  use: null
+- task: housing applications
+  use: housing
+aliases:
+- IU Dining
+- meal plan
+- Dining Dollars
+- meal swipes
+examples:
+- I want to buy a meal plan
+- How do I purchase a dining plan?
+- Where do I add dining dollars?
+- I need to change my meal plan
+- How do I check my meal plan balance?
+- Where do I see my dining transactions?
+- I want to upgrade my meal plan
+- How much dining dollars do I have left?
+- Where do I sign up for a meal plan?
+- I need to view my meal swipe history
+- How do I switch to a different meal plan?
+- Where do I manage my campus dining plan?
+- I want to see meal plan options
+- How do I add more money to my dining account?
+- I need to check how many meal swipes I have
+- Where do I purchase dining dollars?
+- What meal plans are available?
+- I want to cancel my meal plan
+- Where do I find the cafeteria meal plan?
+- How do I sign up for a cafeteria dining plan?
+- I want to know about dining hall meal plans
+- wher do i find the cafeteria meel paln
+- cafeteria meal plan options
+- dining hall food plan
+- Where do I get a cafeteria plan for the semester?

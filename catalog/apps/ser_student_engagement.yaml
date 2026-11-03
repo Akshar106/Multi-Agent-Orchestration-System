@@ -1,0 +1,39 @@
+id: ser_student_engagement
+name: Student Engagement Roster (SER - Student)
+url: https://sisjee.iu.edu/essweb-prd/web/ser/roster/student
+category: Academic Support
+owner: null
+audience:
+- students
+restricted_to: []
+summary: >-
+  Students see instructor feedback, attendance observations and engagement notes for their current classes.
+tasks:
+- see instructor feedback on how I'm doing in a class
+- see attendance concerns or flags from instructors
+- read early academic engagement notes and recommendations
+not_for:
+- task: grades on assignments and exams
+  use: canvas
+- task: official enrollment records
+  use: student_center
+aliases:
+- Student Engagement Roster
+- SER
+- engagement roster
+examples:
+- Where do I see my faculty feedback?
+- How do I check my attendance observations?
+- My professor left a comment about my engagement
+- Where do I view academic alerts?
+- I got a notification about my class performance
+- How do I check my engagement report?
+- Where do I see faculty recommendations?
+- I want to view feedback from my instructor
+- How do I check if my professor flagged my attendance?
+- Where are my class engagement observations?
+- I heard my professor submitted an academic alert for me
+- How do I see early warnings about my performance?
+- What is the student engagement roster?
+- I want to check my academic engagement feedback
+- Where do I find observations from my professor?

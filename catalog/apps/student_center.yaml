@@ -1,0 +1,74 @@
+id: student_center
+name: Student Center (SIS Self-Service)
+url: >-
+  https://iuself.iu.edu/psp/SSERV/SISSELFSERVICE/CS/s/WEBLIB_HCX_GN.H_DASHBOARD.FieldFormula.IScript_Main
+category: Academic Records
+owner: null
+audience:
+- students
+restricted_to: []
+summary: >-
+  Student self-service in the Student Information System for current-semester enrollment and academic
+  records.
+tasks:
+- register for classes; add, drop, swap or withdraw from classes
+- view my class schedule and the classes I'm enrolled in
+- check holds on my record that block registration
+- enroll from a waitlist
+- view my GPA and unofficial transcript
+not_for:
+- task: plan courses across several future semesters
+  use: igps_plan
+- task: course materials and assignments
+  use: canvas
+- task: pay tuition
+  use: bursar_bill
+- task: financial aid, FAFSA, grants and loans
+  use: financial_aid_assistance
+aliases:
+- Student Center
+- SIS
+- Student Information System
+examples:
+- How do I register for classes next semester?
+- I want to enroll in a course
+- Where do I sign up for classes?
+- How do I add a class to my schedule?
+- I need to register for fall classes
+- When does registration open?
+- How do I search for available classes?
+- I want to find open sections for a course
+- Registration is open — where do I add new courses?
+- I need to add a class to my enrollment
+- Where do I add courses to my schedule during registration?
+- I want to add a class this semester
+- How do I add a course to my semester schedule?
+- I need to add a new course
+- How do I add another class during enrollment?
+- I want to drop a course
+- How do I drop a class?
+- I need to swap a class
+- How do I switch from one section to another?
+- I want to withdraw from a course
+- Can I still drop a class after the deadline?
+- Where do I see my class schedule?
+- I want to view my weekly schedule
+- What classes am I enrolled in?
+- How do I print my class schedule?
+- I need to check my enrollment status
+- Where do I see my official semester grades?
+- I want to check my GPA
+- What is my cumulative GPA?
+- How do I view my academic standing?
+- I have a registration hold on my account
+- How do I remove a hold?
+- What holds are on my student account?
+- I can't register because of a hold
+- Why is there a hold on my registration?
+- When is my enrollment appointment?
+- What is my registration date and time?
+- How do I find my enrollment window?
+- How do I access student center?
+- I can't log into SIS
+- Where is student self-service?
+- I need to access my student records

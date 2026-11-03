@@ -1,0 +1,48 @@
+id: student_appointment_scheduler
+name: Student Appointment Scheduler
+url: https://sisjee.iu.edu/essweb-prd/web/sas/student/init/
+category: Academic Support
+owner: null
+audience:
+- students
+restricted_to: []
+summary: Students find and book appointments with academic advisors, success coaches and peer coaches.
+tasks:
+- book, reschedule or cancel an advising appointment
+- see when my advisor has open times
+- meet with a success coach or peer coach
+not_for:
+- task: email a professor or send a meeting invite
+  use: exchange_online
+- task: plan future courses
+  use: igps_plan
+aliases:
+- Appointment Scheduler
+- advising appointment
+- success coach
+examples:
+- I want to book an appointment with my advisor
+- How do I schedule an advising appointment?
+- I'd like to set up a meeting with my academic advisor
+- I want to schedule a meeting with my academic advisor
+- How do I book a meeting with my advisor?
+- I need to arrange an appointment with my advisor
+- I want to meet with my academic advisor in person
+- Schedule an appointment with my academic advisor
+- Where do I find available advisor time slots?
+- I need to meet with my academic advisor
+- How do I schedule a meeting with a success coach?
+- I want to book time with a peer coach
+- Where do I sign up for advising?
+- I need to make an advising appointment
+- How do I cancel my advising appointment?
+- I want to reschedule my advisor meeting
+- Where do I see available advisors?
+- How do I find my assigned advisor?
+- I need to talk to someone about my academic plan
+- Where do I book an appointment with a career coach?
+- I want to schedule a walk-in with my advisor
+- How do I set up a virtual advising session?
+- I need academic advising
+- Where do I schedule a peer tutoring session?
+- How do I find a success coach?

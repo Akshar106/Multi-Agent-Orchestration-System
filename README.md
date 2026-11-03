@@ -1,3 +1,50 @@
-# Multi-Agent-Orchestration-System
+# One.IU App Finder
+
+Users describe what they need in plain English; the router sends them to the right One.IU application.
+
+## v2 router (`oneiu_router/`)
+
+```
+message ─► input checks ─► cache ─► hybrid retrieval (role-filtered) ─► fast path?
+        ─► one LLM decision (JSON schema, candidates only) ─► guardrails ─► answer
+```
+
+- **Catalog as data** — one card per app in `catalog/apps/<id>.yaml`: what it handles, what it is
+  *not* for (and which app to use instead), who may use it, IU shorthand, example phrasings.
+  **Adding an app = adding a card.** The loader validates every card at startup.
+- **Hybrid retrieval** — best-match embeddings + BM25 + alias matching, fused by rank; every clause of
+  a multi-task message adds its own candidates. Apps a role may not use are never candidates.
+- **One LLM call** (IU ReaLLM) splits the message into tasks and picks an app per task from the
+  candidates, or decides it is vague / has no app / is off-topic. App ids are constrained by the
+  JSON schema and checked again in code.
+- **Reliability** — overall LLM deadline, retries, circuit breaker. If the LLM is unavailable the user
+  gets the closest apps as suggestions, never a confident guess.
+
+### Run
+
+```bash
+pip install -r requirements.txt
+uvicorn oneiu_router.api:app --host 127.0.0.1 --port 8765          # API, docs at /docs
+streamlit run app_v2.py --client.showSidebarNavigation false         # UI (calls the API)
+```
+
+LLM settings come from `.env` (`REALLM_URL`, `REALLM_API_KEY`, `REALLM_MODEL_NAME`); every other
+setting is in `oneiu_router/config.py` and can be overridden with `ONEIU_*` environment variables.
+
+### Test and evaluate
+
+```bash
+pytest tests                                   # unit tests, fake LLM, no network
+python evals/dataset.py                        # validate the golden test set
+python evals/run_eval.py --pipeline v2         # accuracy on 409 labelled queries
+python evals/run_eval.py --compare A.json B.json
+```
+
+Run the eval before merging any change to cards, prompts, models or settings.
+
+## v1 router
+
+`app.py` (Streamlit) with `router.py` / `orchestrator.py` — the original three-tier router, kept for
+comparison: `python evals/run_eval.py --pipeline current`.
 
 <img width="1536" height="935" alt="image" src="https://github.com/user-attachments/assets/dee42b94-0f52-4260-94ea-f49964c0af74" />

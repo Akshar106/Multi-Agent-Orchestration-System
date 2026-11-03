@@ -1,0 +1,55 @@
+id: bursar_bill
+name: View/Pay Bursar Bill
+url: https://sisjee.iu.edu/essweb-prd/web/sissf/bill/s/summary
+category: Financial Services
+owner: null
+audience:
+- students
+- authorized third parties
+restricted_to: []
+summary: >-
+  View and pay the student bill: tuition balance, fees and statements. Parents can pay as authorized users.
+tasks:
+- see how much I owe and my student account balance
+- pay tuition and fees online
+- view bursar statements and charges, including late fees
+- let a parent or authorized user pay my bill
+not_for:
+- task: financial aid awards, grants, loans and FAFSA
+  use: financial_aid_assistance
+- task: scholarship applications
+  use: iu_scholarships
+- task: dining dollars and meal plan balances
+  use: iu_dining_meal_plans
+aliases:
+- Bursar
+- Bursar Bill
+- student account
+- tuition bill
+examples:
+- How do I pay my tuition bill?
+- Where do I see my tuition balance?
+- I want to check how much I owe
+- What is my current account balance?
+- Where do I view my bursar statement?
+- How do I see my fee breakdown?
+- I need to check my student account balance
+- Where can I see my tuition charges?
+- I need to make a tuition payment
+- How do I pay my university bill online?
+- Where do I submit a payment?
+- I want to pay my fees
+- How do I make a payment on my student account?
+- Can I pay my tuition with a credit card?
+- I need to set up a payment plan
+- How do I make a partial payment?
+- My parents want to view my bill
+- How does a third party pay my tuition?
+- I want to give my sponsor access to my bill
+- How do I authorize someone to view my account?
+- Where is the bursar office online?
+- I have a question about my tuition bill
+- My bill doesn't look right
+- I was charged incorrectly on my student account
+- When is the tuition payment deadline?
+- I need help paying my university bill

@@ -1,0 +1,102 @@
+id: canvas
+name: Canvas
+url: https://iu.instructure.com/
+category: Academic
+owner: null
+audience:
+- students
+- faculty
+restricted_to: []
+summary: >-
+  IU's learning management system (LMS) for day-to-day coursework: course materials, assignments, quizzes,
+  discussions and grades instructors post.
+tasks:
+- view course materials, lecture slides, readings and the syllabus
+- submit assignments, essays, homework and lab reports
+- take quizzes and exams online
+- check grades and feedback instructors posted on assignments, quizzes and exams
+- post in course discussions
+- (instructors) build course content, modules and quizzes
+- (instructors) post announcements to a course
+not_for:
+- task: submit official final grades to the registrar
+  use: faculty_center
+- task: register for, add, drop or swap classes
+  use: student_center
+- task: view the whole academic record or unofficial transcript
+  use: view_unofficial_transcript
+- task: pay tuition
+  use: bursar_bill
+aliases:
+- Canvas
+- LMS
+- Instructure
+- course site
+examples:
+- How do I submit my assignment?
+- Where do I upload my homework?
+- I need to turn in my essay
+- How to submit assignment on canvas
+- Where can I find my assignment due dates?
+- I forgot to submit my assignment, can I still turn it in?
+- How do I resubmit an assignment?
+- My assignment submission failed
+- Where do I see upcoming assignments?
+- I can't find the assignment upload button
+- Where can I check my quiz grades?
+- How do I see my grades?
+- I want to check my grade for INFO 101
+- What did I get on my midterm?
+- I want to view my midterm grade
+- Where do I view my midterm grade?
+- How do I check my midterm score as a student?
+- I need to see the grade for my midterm exam
+- Where are my course grades?
+- How do I view my grade breakdown?
+- Can I see my graded assignments?
+- My professor hasn't posted grades yet
+- Where do I find my weighted grade?
+- I want to see my overall grade in a class
+- I want to view the syllabus for my course
+- Where do I find the syllabus?
+- How do I access course materials?
+- I need to download the lecture slides
+- Where are the lecture notes posted?
+- How do I find readings for my class?
+- I can't find the course files
+- Where does my professor post slides?
+- I have a quiz to take online
+- Where do I take my online exam?
+- How do I start a timed quiz?
+- My quiz won't load on canvas
+- I need to take a practice quiz
+- Where do I find the exam on canvas?
+- How do I post on the discussion board?
+- I need to reply to a discussion post
+- Where are the class discussions?
+- How do I participate in the class forum?
+- Where do I find the modules for my course?
+- How do I navigate canvas?
+- I can't find my course on canvas
+- My course isn't showing up in canvas
+- How do I access my class page?
+- Where do I see class announcements?
+- My professor posted an announcement I can't find
+- How do I message my professor on canvas?
+- I want to send a message to my instructor
+- How do I use canvas?
+- I need help with canvas
+- Canvas is not working for me
+- I can't log into canvas
+- What is canvas used for?
+- Did my professor post my midterm score yet?
+- Has my instructor updated my grade?
+- I want to see if my professor graded my exam
+- Where do I check if my professor posted my quiz grade?
+- My professor hasn't posted my assignment grade yet
+- Did my teacher grade my paper?
+- I want to check if my score was posted by my professor
+- how do i submitt my assgnment
+- where do i turn in my assignmnt
+- I need to upload my homwework
+- submitting assignmnt on canvas

@@ -1,0 +1,52 @@
+id: uits_support
+name: UITS Support Center
+url: https://uits.iu.edu/get-help/index.html
+category: IT Services
+owner: null
+audience:
+- students
+- faculty
+- staff
+restricted_to: []
+summary: 'UITS Support Center: IT help by phone, chat, email or in person for IU technology.'
+tasks:
+- get help with Wi-Fi, laptops and software
+- fix a locked IU account or password problem
+- fix classroom technology such as projectors
+- contact IU tech support
+not_for:
+- task: set up or change a Duo device
+  use: duo_push
+aliases:
+- UITS
+- IT support
+- help desk
+- Support Center
+- eduroam
+examples:
+- My laptop is not connecting to IU wifi
+- I need IT help
+- How do I contact tech support?
+- I'm having computer problems
+- Where do I get help with software?
+- My internet isn't working on campus
+- I need to install software from IU
+- How do I connect to eduroam?
+- My computer has a virus
+- I can't access an IU website
+- Where do I get technical support?
+- How do I reset my IU password?
+- I need help setting up my laptop for IU
+- My VPN isn't working
+- How do I contact UITS?
+- I need help with IU software
+- Where do I report a technical issue?
+- My account is locked and I need IT help
+- How do I get support for classroom technology?
+- I need to download Microsoft Office from IU
+- I need IT support for my laptop
+- My laptop has a technical issue and I need help from IT
+- Where do I get tech support for my computer?
+- I need UITS help for my laptop
+- IT support for a personal laptop at IU
+- My laptop isn't working and I need technical help

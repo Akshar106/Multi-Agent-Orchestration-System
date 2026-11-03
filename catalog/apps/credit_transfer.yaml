@@ -1,0 +1,36 @@
+id: credit_transfer
+name: Credit Transfer Service
+url: https://cts.admissions.indiana.edu/index.cfm
+category: Academic Records
+owner: null
+audience:
+- students
+restricted_to: []
+summary: See how courses taken at other colleges transfer to IU Bloomington.
+tasks:
+- check how courses from another college or university transfer
+- look up IU equivalents for transfer courses
+- see whether community college credits count toward my degree
+not_for:
+- task: plan my remaining requirements
+  use: igps_plan
+aliases:
+- Credit Transfer
+- transfer credit
+examples:
+- I want to check if my transfer credits apply to IU
+- How do I see if my courses transfer?
+- Where do I check course equivalencies?
+- I'm transferring from another college to IU
+- How do I evaluate my transfer credits?
+- Will my AP credits count at IU?
+- Where do I see how my credits transfer?
+- I need to check transfer credit evaluation
+- How do my community college classes transfer to IU?
+- Where do I look up course equivalency?
+- I want to know if my courses from another school count
+- How do I transfer credits from another university?
+- Where is the credit transfer tool?
+- Do my dual enrollment credits transfer to IU?
+- I need to check if IU accepts my courses
+- How do I find out what transfers to IU?

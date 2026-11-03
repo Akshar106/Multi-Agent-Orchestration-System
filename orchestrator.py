@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 #   > VALID_THRESHOLD → clearly in-scope, skip LLM entirely
 #   in between        → ambiguous, escalate to LLM
 OOS_THRESHOLD   = 0.10   # below this: nothing in the system matches at all
-VALID_THRESHOLD = 0.40   # above this: confident enough to skip the LLM gate
+VALID_THRESHOLD = 0.48   # above this: confident enough to skip the LLM gate
 
 # Agents are injected at startup via init_quality_gate().
 # Stored as (name, description) pairs for the LLM prompt.
@@ -203,7 +203,7 @@ def _structural_checks(query: str) -> dict | None:
         }
 
     letters = [c for c in lower if c.isalpha()]
-    if len(letters) > 10 and (sum(1 for c in letters if c in "aeiou") / len(letters)) < 0.18:
+    if len(letters) > 4 and (sum(1 for c in letters if c in "aeiou") / len(letters)) < 0.18:
         return {
             "quality":             "gibberish",
             "message":             "That doesn't look like readable text. Please type your question in plain English.",

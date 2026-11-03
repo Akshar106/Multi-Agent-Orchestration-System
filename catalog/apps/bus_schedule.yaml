@@ -1,0 +1,43 @@
+id: bus_schedule
+name: Bus Schedule and Routes
+url: https://bloomingtontransit.com/maps-and-schedules/
+category: Campus Services
+owner: null
+audience:
+- students
+- staff
+- faculty
+restricted_to: []
+summary: Bloomington Transit bus routes and schedules. Rides are free for IU students, faculty and staff.
+tasks:
+- find bus routes and stops
+- check bus times or when the next bus comes
+- ride the bus for free with an IU ID
+not_for:
+- task: directions to campus buildings
+  use: campus_map
+- task: weather
+  use: null
+aliases:
+- Bus Schedule
+- Bloomington Transit
+- campus bus
+examples:
+- What bus routes go near the library?
+- Where do I find the bus schedule?
+- How do I get to campus by bus?
+- I need to check the bus timing
+- Where do I find Bloomington Transit routes?
+- Is there a bus that goes to the mall?
+- How do I ride the bus for free as a student?
+- Where is the nearest bus stop?
+- What time does the campus bus come?
+- I need to check the transit schedule
+- How do I find bus routes near my apartment?
+- Where do I see the bus map?
+- I want to know the bus schedule for Route 6
+- How late do the buses run?
+- Is there weekend bus service?
+- Where do I find campus transport options?
+- I need to get to the airport by bus
+- How do I take the bus from campus to downtown?

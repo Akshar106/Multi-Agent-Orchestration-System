@@ -1,0 +1,70 @@
+id: exchange_online
+name: Exchange Online (Outlook Web App)
+url: https://outlook.office365.com/mail/?realm=iu.edu
+category: IT & Communication
+owner: null
+audience:
+- students
+- faculty
+- staff
+restricted_to: []
+summary: IU email and calendar in Outlook on the web.
+tasks:
+- read and send IU email (iu.edu address)
+- manage my calendar, meeting invites and contacts
+- set an automatic reply or out-of-office message
+- share my calendar with someone
+not_for:
+- task: two-step login or Duo problems
+  use: duo_push
+- task: book an advising appointment
+  use: student_appointment_scheduler
+- task: locked accounts and other IT problems
+  use: uits_support
+aliases:
+- Outlook
+- OWA
+- Exchange
+- IU email
+- webmail
+examples:
+- I need to check my IU email
+- How do I access my university email?
+- Where do I read my emails?
+- Open my IU inbox
+- I want to check my outlook
+- How do I log into my IU email?
+- Where is my IU mailbox?
+- I need to read an email from my professor
+- How do I access outlook web app?
+- How do I send an email?
+- I need to email my professor
+- I want to send an email to my advisor
+- How do I compose a new email?
+- I need to reply to an email
+- How do I forward an email?
+- I want to send an attachment via email
+- Where is my outlook calendar?
+- How do I schedule a meeting in Outlook?
+- I need to check my calendar
+- How do I send a meeting invite?
+- I want to create a calendar event
+- Where do I see my upcoming meetings?
+- How do I accept a meeting invitation?
+- I need to set up a recurring meeting
+- Where do I find my email contacts?
+- How do I add a contact in outlook?
+- I need to look up someone's IU email address
+- How do I organize my emails into folders?
+- I want to set up an email filter
+- My inbox is full, how do I free up space?
+- How do I set an out-of-office reply?
+- I need to set up email forwarding
+- How do I search for an old email?
+- I can't find an email someone sent me
+- My IU email is not working
+- I can't access my email
+- IU webmail
+- Where is OWA?
+- Outlook web access
+- How do I access my university mail?

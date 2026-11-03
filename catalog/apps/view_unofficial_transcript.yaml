@@ -1,0 +1,47 @@
+id: view_unofficial_transcript
+name: View Unofficial Transcript
+url: >-
+  https://iuself.iu.edu/psc/SSERV/SISSELFSERVICE/CS/c/H_MENU.SSS_TSRQST_UNOFF.GBL?Page=SSS_STUDENT_CENTER&Action=SSS_TSRQST_UNOFF
+category: Academic Records
+owner: null
+audience:
+- students
+restricted_to: []
+summary: 'View my unofficial IU transcript: every course and grade on my academic record.'
+tasks:
+- view my unofficial transcript
+- review all my grades and GPA history
+- check my academic record before ordering an official transcript
+not_for:
+- task: order an official transcript
+  use: null
+- task: grades on individual assignments
+  use: canvas
+aliases:
+- unofficial transcript
+- transcript
+- academic record
+examples:
+- Where can I view my unofficial transcript?
+- How do I see my academic transcript?
+- I need to check my transcript
+- Where do I print my unofficial transcript?
+- I want to review my grades history
+- How do I access my academic record?
+- I need my transcript for a job application
+- Where do I download my unofficial transcript?
+- I want to see all my past grades
+- How do I view my complete academic history?
+- I need to check my transcript before ordering an official one
+- Where do I pull up my transcript online?
+- I want to see my semester-by-semester grades
+- How do I get a copy of my transcript?
+- I need to view my academic transcript online
+- Where can I see my full grade history?
+- I need a record of my GPA for a job application
+- Where do I find my GPA history?
+- I need proof of my cumulative GPA
+- I want to see my GPA across all semesters
+- Where do I view my GPA history?
+- I need my GPA record for graduate school
+- How do I view my complete GPA history?

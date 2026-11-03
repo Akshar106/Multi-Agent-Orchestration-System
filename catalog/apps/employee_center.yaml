@@ -1,0 +1,62 @@
+id: employee_center
+name: Employee Self-Service Center
+url: >-
+  https://hrms.iu.edu/psc/PH1PRD/EMPLOYEE/HRMS/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL?lp=HRMS.EMPLOYEE.HC_HR_SELF_SERVICE_GBL
+category: HR & Payroll
+owner: null
+audience:
+- staff
+- faculty
+- student employees
+restricted_to: []
+summary: >-
+  Employee self-service: paychecks and pay statements, direct deposit, benefits, personal HR information
+  and total rewards.
+tasks:
+- view my paycheck, pay stubs and pay history
+- change the bank account for direct deposit
+- enroll in or change benefits such as health insurance
+- update my home address and personal information
+- view my total rewards or compensation statement
+not_for:
+- task: W-2 tax forms
+  use: w2_tax_form
+- task: log hours or submit timesheets
+  use: kuali_time
+- task: travel reimbursement
+  use: emburse_enterprise
+- task: HR staff processing other employees' records
+  use: hrms_portal
+aliases:
+- Employee Center
+- Employee Self-Service
+- ESS
+- pay stub
+- direct deposit
+examples:
+- I want to view my paycheck
+- Where do I see my pay stub?
+- How do I check my last paycheck?
+- I need to see my pay details
+- Where do I find my payroll information?
+- How much did I get paid last pay period?
+- I want to view my salary breakdown
+- How do I enroll in benefits?
+- Where do I manage my health insurance?
+- I need to update my benefits elections
+- When is open enrollment for benefits?
+- How do I add a dependent to my insurance?
+- Where do I see my dental plan?
+- Where do I update my tax withholdings?
+- How do I change my W-4?
+- Where do I view my total rewards statement?
+- How do I see my total compensation?
+- How do I update my address as an employee?
+- I need to change my direct deposit information
+- Where do I update my emergency contact?
+- How do I change my name in the HR system?
+- I need to update my bank account for direct deposit
+- How do I access employee self-service?
+- Where is the employee center?
+- I need help with my employee information
+- I can't find my pay information
