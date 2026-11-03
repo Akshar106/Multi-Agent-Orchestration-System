@@ -46,3 +46,5 @@ Run the eval before merging any change to cards, prompts, models or settings.
 
 `app.py` (Streamlit) with `router.py` / `orchestrator.py` — the original three-tier router, kept for
 comparison: `python evals/run_eval.py --pipeline current`.
+
+<img width="1536" height="935" alt="image" src="https://github.com/user-attachments/assets/dee42b94-0f52-4260-94ea-f49964c0af74" />
