@@ -1,0 +1,44 @@
+# Single-server deployment of the One.IU App Finder.
+#   docker compose up --build -d      → http://<server>:3001
+#
+# Only the web app is published. The router API stays on the internal network and is reached
+# through the web app's proxy. Secrets (REALLM_URL, REALLM_API_KEY, REALLM_MODEL_NAME) are read
+# from .env at runtime and are never baked into an image. Without them the API still runs and
+# answers with closest-match suggestions instead of LLM decisions.
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  api:
+    build: .
+    image: oneiu-router-api
+    <<: *hardening
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # ReaLLM allows 4 parallel requests per API key; this is per container.
+      ONEIU_LLM_MAX_PARALLEL: ${ONEIU_LLM_MAX_PARALLEL:-4}
+    volumes:
+      - oneiu-data:/data          # SQLite request & feedback store
+    expose: ["8765"]
+
+  web:
+    build: ./web
+    image: oneiu-web
+    <<: *hardening
+    environment:
+      ONEIU_API_URL: http://api:8765
+    ports:
+      - "${WEB_PORT:-3001}:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  oneiu-data:

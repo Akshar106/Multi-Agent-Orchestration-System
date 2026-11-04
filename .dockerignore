@@ -1,0 +1,8 @@
+# Build context for the router API image is an allowlist: only what the API needs.
+# Everything else — .env, virtualenvs, logs, query data, the web app — stays out.
+*
+!requirements-api.txt
+!oneiu_router/
+!catalog/
+**/__pycache__
+**/*.pyc
