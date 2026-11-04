@@ -1,10 +1,14 @@
 # Single-server deployment of the One.IU App Finder.
-#   docker compose up --build -d      → http://<server>:3001
+#   docker compose up --build -d                          → http://<server>:3001
+#   docker compose --profile monitoring up --build -d     → adds Prometheus and Grafana
 #
 # Only the web app is published. The router API stays on the internal network and is reached
 # through the web app's proxy. Secrets (REALLM_URL, REALLM_API_KEY, REALLM_MODEL_NAME) are read
 # from .env at runtime and are never baked into an image. Without them the API still runs and
 # answers with closest-match suggestions instead of LLM decisions.
+#
+# Monitoring UIs bind to 127.0.0.1 only — reach them over SSH tunnel or put them behind SSO.
+# Set GRAFANA_ADMIN_PASSWORD in .env before starting the monitoring profile.
 
 x-hardening: &hardening
   read_only: true
@@ -40,5 +44,45 @@ services:
       api:
         condition: service_healthy
 
+  prometheus:
+    image: prom/prometheus:v3.15.0
+    profiles: [monitoring]
+    <<: *hardening
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./deploy/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:13.2.4
+    profiles: [monitoring]
+    <<: *hardening
+    # Grafana 13 unpacks bundled plugins (including the Prometheus data source) under
+    # /usr/share/grafana at startup, so its root filesystem can't be read-only.
+    read_only: false
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/oneiu-router.json
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3003}:3000"
+    depends_on: [prometheus]
+
 volumes:
   oneiu-data:
+  prometheus-data:
+  grafana-data:

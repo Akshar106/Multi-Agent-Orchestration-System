@@ -53,6 +53,37 @@ docker compose logs -f api            # router logs
   one API container needs Postgres for storage and a shared limiter (e.g. Redis) — not built yet.
 - **Changes to the catalog** (`catalog/apps/*.yaml`) require rebuilding the API image.
 
+### Monitoring
+
+```bash
+# set GRAFANA_ADMIN_PASSWORD in .env first
+docker compose --profile monitoring up --build -d
+# Grafana: http://127.0.0.1:3003 (dashboard "One.IU Router")   Prometheus: http://127.0.0.1:9090
+```
+
+- **Metrics:** the API serves Prometheus metrics at `/metrics`. The endpoint is internal only; the
+  web proxy never forwards it.
+
+  | Metric | What it tells you |
+  |---|---|
+  | `oneiu_route_requests_total{status, decided_by, role}` | what users got, and whether the LLM, fast path, cache, fallback or input checks decided it |
+  | `oneiu_route_latency_seconds` | end-to-end routing time |
+  | `oneiu_llm_calls_total{outcome}` | `ok`, `rate_limited`, `timeout`, `unreachable`, `busy`, `breaker_open`, `http_error`, … |
+  | `oneiu_llm_latency_seconds`, `oneiu_llm_invalid_output_total` | LLM speed; answers that couldn't be used |
+  | `oneiu_llm_breaker_open` | 1 while the circuit breaker is blocking LLM calls |
+  | `oneiu_feedback_total{helpful}` | answers to "Was this the right app?" |
+  | `oneiu_http_requests_total`, `oneiu_http_latency_seconds` | per route template and status code |
+
+- **Dashboard:** Grafana loads `deploy/grafana/dashboards/oneiu-router.json` at startup. It shows
+  status tiles (API, breaker, fallback share, p95 time, right-app rate) and trends.
+- **Alerts** (`deploy/prometheus/alerts.yml`, checked by `promtool` in CI): API down, breaker open,
+  LLM failures over 20%, fallback over 25%, p95 over 8 s, 5xx errors, wrong-app feedback over 30%.
+  They appear in Prometheus and Grafana. To get emails or chat messages, add an Alertmanager with a
+  receiver, or use Grafana alerting with a contact point.
+- **Logs:** one JSON object per line (`docker compose logs api`): request id, role, status,
+  `decided_by`, latency, timings, chosen apps. **Query text is never logged**; it lives only in
+  the request store. Set `ONEIU_LOG_FORMAT=text` for plain lines locally.
+
 ## Web app (`web/`)
 
 Next.js 16 (React 19, TypeScript, Tailwind CSS 4). The browser only talks to the web app; its
