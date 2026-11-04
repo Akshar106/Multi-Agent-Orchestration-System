@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --text: #1c1c1c;
+  --muted: #5a5a5a;
+  --border: #dad7d2;
+  --accent: #990000;
+  --accent-hover: #7a0000;
+  --accent-soft: #f9ecec;
+  --on-accent: #ffffff;
+  --warn-soft: #fdf6e3;
+  --warn-ink: #6b4d00;
+  --info-soft: #eef3f8;
+  --info-ink: #24435e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131313;
+    --surface: #1d1d1d;
+    --text: #ececec;
+    --muted: #a6a6a6;
+    --border: #363636;
+    --accent: #ff8585;
+    --accent-hover: #ffa3a3;
+    --accent-soft: #3a1f1f;
+    --on-accent: #1a1a1a;
+    --warn-soft: #33290f;
+    --warn-ink: #f0d58a;
+    --info-soft: #1b2836;
+    --info-ink: #a9c8e6;
+  }
+}
+
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
