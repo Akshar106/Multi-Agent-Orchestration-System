@@ -1,0 +1,76 @@
+# Alert rules for the router API. They show in Prometheus (Alerts tab) and Grafana; to get
+# emails or chat messages, add an Alertmanager with a receiver (see README).
+groups:
+  - name: oneiu-router
+    rules:
+      - alert: RouterApiDown
+        expr: up{job="oneiu-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Router API is down
+          description: Prometheus has not been able to scrape the router API for 2 minutes. Users see "temporarily unavailable".
+
+      - alert: LlmCircuitBreakerOpen
+        expr: oneiu_llm_breaker_open == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: LLM circuit breaker is open
+          description: ReaLLM failed repeatedly, so routing is skipping the LLM and answering with closest-match suggestions only.
+
+      - alert: HighLlmFailureRate
+        expr: |
+          sum(rate(oneiu_llm_calls_total{outcome!="ok"}[10m]))
+            / sum(rate(oneiu_llm_calls_total[10m])) > 0.2
+          and sum(rate(oneiu_llm_calls_total[10m])) > 0.01
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 20% of LLM calls are failing
+          description: Check oneiu_llm_calls_total by outcome. "rate_limited" means the ReaLLM key's parallel-request limit is the bottleneck.
+
+      - alert: HighFallbackRate
+        expr: |
+          sum(rate(oneiu_route_requests_total{decided_by="fallback"}[15m]))
+            / sum(rate(oneiu_route_requests_total[15m])) > 0.25
+          and sum(rate(oneiu_route_requests_total[15m])) > 0.01
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 25% of answers are fallback suggestions
+          description: Users are getting closest matches instead of a decided app because the LLM is unavailable or rate limited.
+
+      - alert: SlowRouting
+        expr: histogram_quantile(0.95, sum by (le) (rate(oneiu_route_latency_seconds_bucket[10m]))) > 8
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 95th-percentile routing time is above 8 seconds
+          description: Usually ReaLLM slowness or requests queueing for the key's limited parallel slots.
+
+      - alert: ServerErrors
+        expr: sum(rate(oneiu_http_requests_total{code=~"5.."}[5m])) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: The router API is returning 5xx errors
+          description: Check the API logs (docker compose logs api) for exceptions.
+
+      - alert: LowAnswerQuality
+        expr: |
+          sum(increase(oneiu_feedback_total{helpful="false"}[6h]))
+            / sum(increase(oneiu_feedback_total[6h])) > 0.3
+          and sum(increase(oneiu_feedback_total[6h])) >= 20
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: Over 30% of feedback says "wrong app"
+          description: Review recent wrong-app feedback in the request store, add the queries to the golden set and fix the catalog cards.

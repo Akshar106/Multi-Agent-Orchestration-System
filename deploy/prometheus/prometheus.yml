@@ -1,0 +1,17 @@
+# Prometheus for the One.IU App Finder (docker compose --profile monitoring).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: oneiu-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8765"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

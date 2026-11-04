@@ -21,6 +21,7 @@ import logging
 import threading
 from collections import OrderedDict
 
+from . import metrics
 from .config import Settings
 from .catalog import Catalog, AppCard, load_catalog
 from .retrieval import HybridRetriever, Embedder, Candidate, tokenize
@@ -89,6 +90,7 @@ class RouterEngine:
         self.llm       = llm
         self.store     = store
         self.cache     = cache or TTLCache(settings.cache_size, settings.cache_ttl_s)
+        metrics.LLM_BREAKER_OPEN.set_function(lambda: 1.0 if llm.breaker.state == "open" else 0.0)
 
     @classmethod
     def from_settings(cls, settings: Settings | None = None, with_store: bool = True) -> "RouterEngine":
@@ -132,6 +134,15 @@ class RouterEngine:
                     self.store.log_request(response, role, text)
                 except Exception:
                     logger.exception("could not log request %s", rid)
+            meta = response.meta
+            metrics.ROUTE_REQUESTS.labels(status, decided_by, role).inc()
+            metrics.ROUTE_LATENCY.labels(decided_by).observe(meta.latency_ms / 1000)
+            # The query text is never logged — it lives only in the request store.
+            logger.info("route", extra={
+                "request_id": rid, "role": role, "status": status, "decided_by": decided_by,
+                "degraded": degraded, "latency_ms": meta.latency_ms, "timings_ms": timings,
+                "apps": [t.app.id for t in response.tasks if t.app], "catalog_version": meta.catalog_version,
+            })
             return response
 
         # ── 1. Input checks ───────────────────────────────────────────────
@@ -178,7 +189,10 @@ class RouterEngine:
             decision = parse_decision(raw, set(ids))
         except (LLMError, DecisionError) as e:
             timings["llm"] = round((time.perf_counter() - t) * 1000, 1)
-            logger.warning("decision failed for %s, falling back to suggestions: %s", rid, e)
+            if isinstance(e, DecisionError):
+                metrics.LLM_INVALID_OUTPUT.inc()
+            logger.warning("decision failed, falling back to suggestions: %s", e,
+                           extra={"request_id": rid, "reason": getattr(e, "reason", "invalid_output")})
             return finish("suggest", "fallback", degraded=True, message=MESSAGES["suggest"],
                           suggestions=[self._ref(c) for c in cards[:3]])
         timings["llm"] = round((time.perf_counter() - t) * 1000, 1)

@@ -16,11 +16,17 @@ import threading
 
 import requests
 
+from . import metrics
+
 logger = logging.getLogger(__name__)
 
 
 class LLMError(Exception):
     """The LLM could not produce an answer in time."""
+
+    def __init__(self, message: str, reason: str = "error"):
+        super().__init__(message)
+        self.reason = reason   # metric label: timeout, unreachable, rate_limited, ...
 
 
 class LLMUnavailable(LLMError):
@@ -83,14 +89,25 @@ class LLMClient:
     def complete_json(self, system: str, user: str, schema: dict | None = None,
                       name: str = "response") -> str:
         """Returns the model's JSON text. Raises LLMError / LLMUnavailable."""
+        start = time.perf_counter()
+        try:
+            content = self._complete(system, user, schema, name)
+        except LLMError as e:
+            metrics.LLM_CALLS.labels(e.reason).inc()
+            raise
+        metrics.LLM_CALLS.labels("ok").inc()
+        metrics.LLM_LATENCY.observe(time.perf_counter() - start)
+        return content
+
+    def _complete(self, system: str, user: str, schema: dict | None, name: str) -> str:
         if not self.configured:
-            raise LLMUnavailable("LLM is not configured")
+            raise LLMUnavailable("LLM is not configured", "not_configured")
         if not self.breaker.allow():
-            raise LLMUnavailable("LLM circuit breaker is open")
+            raise LLMUnavailable("LLM circuit breaker is open", "breaker_open")
 
         deadline = time.monotonic() + self.deadline_s
         if not self._slots.acquire(timeout=max(0.0, self.deadline_s - 1.0)):
-            raise LLMError("LLM busy: no free request slot before the deadline")
+            raise LLMError("LLM busy: no free request slot before the deadline", "busy")
         try:
             return self._call(system, user, schema, name, deadline)
         finally:
@@ -103,7 +120,7 @@ class LLMClient:
             remaining = deadline - time.monotonic()
             if remaining <= 0.2:
                 self.breaker.record(False)
-                raise LLMError(f"LLM deadline of {self.deadline_s}s exceeded")
+                raise LLMError(f"LLM deadline of {self.deadline_s}s exceeded", "timeout")
 
             payload = {
                 "model":       self.model,
@@ -129,7 +146,8 @@ class LLMClient:
                 if self._backoff(attempt, deadline):
                     continue
                 self.breaker.record(False)
-                raise LLMError(f"LLM unreachable: {type(e).__name__}") from e
+                reason = "timeout" if isinstance(e, requests.Timeout) else "unreachable"
+                raise LLMError(f"LLM unreachable: {type(e).__name__}", reason) from e
 
             if resp.status_code == 200:
                 content = self._content(resp)
@@ -140,7 +158,7 @@ class LLMClient:
                 if self._backoff(attempt, deadline):
                     continue
                 self.breaker.record(False)
-                raise LLMError("LLM returned no content")
+                raise LLMError("LLM returned no content", "no_content")
 
             if resp.status_code == 400 and schema and self._schema_ok and "response_format" in resp.text:
                 logger.warning("LLM rejected json_schema; falling back to json_object mode")
@@ -152,13 +170,13 @@ class LLMClient:
                 logger.warning("LLM attempt %d: rate limited (HTTP 429)", attempt)
                 if self._backoff(attempt, deadline, resp.headers.get("Retry-After"), max_attempts=4):
                     continue
-                raise LLMError("LLM rate limited")
+                raise LLMError("LLM rate limited", "rate_limited")
 
             logger.warning("LLM attempt %d: HTTP %d %s", attempt, resp.status_code, resp.text[:200])
             if resp.status_code in self.RETRYABLE and self._backoff(attempt, deadline):
                 continue
             self.breaker.record(False)
-            raise LLMError(f"LLM HTTP {resp.status_code}")
+            raise LLMError(f"LLM HTTP {resp.status_code}", "http_error")
 
     @staticmethod
     def _content(resp: requests.Response) -> str | None:
