@@ -31,6 +31,28 @@ cd web && npm install && npm run dev                                 # web app o
 LLM settings come from `.env` (`REALLM_URL`, `REALLM_API_KEY`, `REALLM_MODEL_NAME`); every other
 setting is in `oneiu_router/config.py` and can be overridden with `ONEIU_*` environment variables.
 
+### Deploy with Docker
+
+```bash
+docker compose up --build -d          # web app on http://<server>:3001 (WEB_PORT to change)
+docker compose logs -f api            # router logs
+```
+
+- **Two images.** `Dockerfile` builds the router API: Python 3.10, CPU-only PyTorch, the embedding
+  model and catalog embeddings baked in, so it never calls huggingface.co at runtime.
+  `web/Dockerfile` builds the Next.js standalone server.
+- **Only the web app is published;** the API is reachable only on the Compose network, through the
+  web app's proxy.
+- **Secrets stay out of images.** The ReaLLM settings are read from `.env` at runtime; the API's build
+  context is an allowlist (`.dockerignore`), so `.env`, logs and virtualenvs are never copied in.
+- **Hardened containers:** non-root users, read-only filesystems, all Linux capabilities dropped,
+  health checks; the web app starts once the API reports ready.
+- **Data:** requests and feedback live in SQLite on the `oneiu-data` volume.
+- **Scaling:** one Uvicorn worker per API container, because the LLM concurrency cap
+  (`ONEIU_LLM_MAX_PARALLEL`, default 4 = the ReaLLM key's limit) is per process. Running more than
+  one API container needs Postgres for storage and a shared limiter (e.g. Redis) — not built yet.
+- **Changes to the catalog** (`catalog/apps/*.yaml`) require rebuilding the API image.
+
 ## Web app (`web/`)
 
 Next.js 16 (React 19, TypeScript, Tailwind CSS 4). The browser only talks to the web app; its
