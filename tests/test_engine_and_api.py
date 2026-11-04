@@ -133,4 +133,5 @@ def test_api_rejects_bad_input(api, payload):
 def test_api_health_and_catalog(api):
     assert api.get("/healthz").json() == {"status": "ok"}
     assert api.get("/readyz").json()["apps"] == 33
-    assert len(api.get("/v1/apps").json()) == 33
+    apps = api.get("/v1/apps").json()
+    assert len(apps) == 33 and all(a["summary"] for a in apps)
