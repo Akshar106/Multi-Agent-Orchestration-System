@@ -25,11 +25,33 @@ message ─► input checks ─► cache ─► hybrid retrieval (role-filtered)
 ```bash
 pip install -r requirements.txt
 uvicorn oneiu_router.api:app --host 127.0.0.1 --port 8765          # API, docs at /docs
-streamlit run app_v2.py --client.showSidebarNavigation false         # UI (calls the API)
+cd web && npm install && npm run dev                                 # web app on http://localhost:3001
 ```
 
 LLM settings come from `.env` (`REALLM_URL`, `REALLM_API_KEY`, `REALLM_MODEL_NAME`); every other
 setting is in `oneiu_router/config.py` and can be overridden with `ONEIU_*` environment variables.
+
+## Web app (`web/`)
+
+Next.js 16 (React 19, TypeScript, Tailwind CSS 4). The browser only talks to the web app; its
+server-side proxy (`app/api/v1/[...path]/route.ts`) forwards `route`, `feedback` and `apps` to the
+router API at `ONEIU_API_URL` (default `http://127.0.0.1:8765`). That keeps the API private and is
+where IU SSO identity will be attached later.
+
+- Ask in plain English, several tasks at once; pick a role (remembered on the device — queries are not)
+- Per task: the app, why, an "Open" button, close alternatives, and "Was this the right app?" feedback
+- Clarifying questions, closest-match suggestions when the LLM is busy, and clear no-app / off-topic answers
+- Browse and filter every app by category
+- Accessible (labelled controls, keyboard support, focus moves to the answer), mobile-first, dark mode
+
+```bash
+cd web
+npm run dev        # development, http://localhost:3001
+npm run build      # production build (also type-checks); output: standalone server
+npm run typecheck
+```
+
+`app_v2.py` is the earlier Streamlit client for the same API, kept for quick internal testing.
 
 ### Test and evaluate
 

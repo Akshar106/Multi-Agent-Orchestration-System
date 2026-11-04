@@ -7,7 +7,7 @@ Interactive docs at http://127.0.0.1:8765/docs
 
     POST /v1/route     {"query": "...", "role": "student"}   → RouteResponse
     POST /v1/feedback  {"request_id": "...", "helpful": true, ...}
-    GET  /v1/apps      the catalog (id, name, url, category)
+    GET  /v1/apps      the catalog (id, name, url, category, summary)
     GET  /healthz      process is alive
     GET  /readyz       catalog and models loaded; LLM breaker state
 """
@@ -60,7 +60,7 @@ def feedback(body: FeedbackRequest, request: Request) -> None:
 
 @app.get("/v1/apps")
 def apps(request: Request) -> list[dict]:
-    return [{"id": a.id, "name": a.name, "url": a.url, "category": a.category}
+    return [{"id": a.id, "name": a.name, "url": a.url, "category": a.category, "summary": a.summary}
             for a in _engine(request).catalog]
 
 
