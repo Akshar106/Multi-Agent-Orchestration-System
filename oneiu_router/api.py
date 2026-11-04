@@ -10,17 +10,22 @@ Interactive docs at http://127.0.0.1:8765/docs
     GET  /v1/apps      the catalog (id, name, url, category, summary)
     GET  /healthz      process is alive
     GET  /readyz       catalog and models loaded; LLM breaker state
+    GET  /metrics      Prometheus metrics (internal: not forwarded by the web app)
 """
 
+import os
+import time
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
+from . import logs, metrics
 from .engine import RouterEngine
 from .models import RouteRequest, RouteResponse, FeedbackRequest
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+logs.configure(os.getenv("ONEIU_LOG_FORMAT", "json"), os.getenv("ONEIU_LOG_LEVEL", "INFO"))
 logger = logging.getLogger("oneiu_router.api")
 
 
@@ -31,11 +36,27 @@ async def lifespan(app: FastAPI):
         app.state.engine = RouterEngine.from_settings()
         # Warm up the embedding model so the first real request isn't slow.
         app.state.engine.retriever.retrieve("warm up", "student")
-    logger.info("router ready: %s", app.state.engine.health())
+    health = app.state.engine.health()
+    metrics.CATALOG.info({"version": health["catalog_version"], "apps": str(health["apps"])})
+    logger.info("router ready", extra=health)
     yield
 
 
 app = FastAPI(title="One.IU Router", version="2.0.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def observe(request: Request, call_next):
+    start, code = time.perf_counter(), 500
+    try:
+        response = await call_next(request)
+        code = response.status_code
+        return response
+    finally:
+        # Label by route template ("/v1/route"), never the raw path, to keep cardinality bounded.
+        path = getattr(request.scope.get("route"), "path", "unmatched")
+        metrics.HTTP_REQUESTS.labels(request.method, path, str(code)).inc()
+        metrics.HTTP_LATENCY.labels(request.method, path).observe(time.perf_counter() - start)
 
 
 def _engine(request: Request) -> RouterEngine:
@@ -56,6 +77,7 @@ def feedback(body: FeedbackRequest, request: Request) -> None:
     if not store.has_request(body.request_id):
         raise HTTPException(404, "unknown request_id")
     store.add_feedback(body.request_id, body.helpful, body.task_index, body.app_id, body.comment)
+    metrics.FEEDBACK.labels(str(body.helpful).lower()).inc()
 
 
 @app.get("/v1/apps")
@@ -75,3 +97,8 @@ def readyz(request: Request) -> dict:
     if engine is None:
         raise HTTPException(503, "not ready")
     return {"status": "ready", **engine.health()}
+
+
+@app.get("/metrics", include_in_schema=False)
+def prometheus_metrics() -> Response:
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
